@@ -1,0 +1,141 @@
+---
+title: PlugStreaming
+subtitle: The Future of Radio, Today
+year: '2018'
+role: Product Lead, UX/UI & Full-Stack Engineering
+client: Plug Altermedia
+short: Taking an online radio SaaS from a blank page to a full multi-device streaming suite and self-serve control panel.
+tags:
+  - Web Design
+  - App Design
+  - Full-Stack Development
+heroImage: ../../assets/projects/plugstreaming/hero.png
+heroBgColor: '#F2003A'
+thumbnail: ../../assets/projects/plugstreaming/thumbnail.png
+order: 3
+featured: true
+---
+
+import { Image } from 'astro:assets'
+import ProjectFigure from '../../components/project/ProjectFigure.astro'
+import plugAltermediaLogo from '../../assets/projects/plugstreaming/plugaltermedia-logo.png'
+import plugStreamingLogo from '../../assets/projects/plugstreaming/logo.png'
+import devicesMockup from '../../assets/projects/plugstreaming/devices-mockup.png'
+import embeddablePlayer from '../../assets/projects/plugstreaming/embeddable-player.png'
+import player01 from '../../assets/projects/plugstreaming/player-01.png'
+import player02 from '../../assets/projects/plugstreaming/player-02.png'
+import player03 from '../../assets/projects/plugstreaming/player-03.png'
+import player04 from '../../assets/projects/plugstreaming/player-04.png'
+import featuresImg from '../../assets/projects/plugstreaming/features.png'
+import socialImg from '../../assets/projects/plugstreaming/social.png'
+import chatImg from '../../assets/projects/plugstreaming/chat.png'
+
+<div class="ch-project__logos">
+  <Image
+    src={plugAltermediaLogo}
+    alt="Plug Altermedia logo"
+    format="webp"
+    quality={90}
+  />
+  <Image
+    src={plugStreamingLogo}
+    alt="PlugStreaming logo"
+    format="webp"
+    quality={90}
+  />
+</div>
+
+<div class="ch-project__intro">
+  <div class="ch-project__section">
+
+## About Plug Altermedia.
+
+Plug Altermedia is a multimedia service provider headquartered in the Dominican Republic with data centers across Brazil, North America, and Europe. Through their SaaS platform, PlugStreaming, they became a leading innovator for online radio broadcasters across Central and South America.
+
+  </div>
+
+  <div class="ch-project__section">
+
+## The Challenge.
+
+Plug Altermedia previously relied on a fragmented set of disconnected tools that quickly became unmanageable and impossible to scale. Too many workflows required manual intervention—clients couldn't even update a station logo without filing a support request. They approached me to help architect and build the next generation of online radio from scratch.
+
+  </div>
+
+  <div class="ch-project__section">
+
+## The Solution.
+
+I designed and engineered PlugStreaming as a unified, low-latency audio and video streaming platform built around reliability, security, and deep self-serve customization.
+
+  </div>
+</div>
+
+<div class="ch-project__section space-y-6">
+
+## The Outcome.
+
+  <ProjectFigure
+    src={devicesMockup}
+    alt="PlugStreaming player running across desktop, tablet, and mobile devices"
+  />
+  <ProjectFigure
+    src={embeddablePlayer}
+    alt="PlugStreaming embeddable web radio player widget"
+  />
+
+To ensure listeners could tune in anywhere, I built a family of live web and native players spanning desktops, smartphones, smartwatches, and smart displays.
+
+</div>
+
+<div class="ch-project__section space-y-6">
+  <div class="grid gap-6 md:grid-cols-2">
+    <ProjectFigure
+      src={player01}
+      alt="PlugStreaming player theme variation 1"
+    />
+    <ProjectFigure
+      src={player02}
+      alt="PlugStreaming player theme variation 2"
+    />
+    <ProjectFigure
+      src={player03}
+      alt="PlugStreaming player theme variation 3"
+    />
+    <ProjectFigure
+      src={player04}
+      alt="PlugStreaming player theme variation 4"
+    />
+  </div>
+
+To eliminate manual support bottlenecks, I built a self-serve station control panel giving broadcasters full control over player themes, branding, schedules, and stream settings in real time.
+
+</div>
+
+<div class="ch-project__section space-y-6">
+  <ProjectFigure
+    src={featuresImg}
+    alt="PlugStreaming dynamic album artwork and now-playing metadata view"
+  />
+
+Each player automatically surfaces live show and sponsor context, identifies the active track, pulls album artwork and metadata from major music catalogs (Spotify, Apple/Google Music, Amazon Music, Tidal), and adapts its visual theme dynamically to the cover art.
+
+</div>
+
+<div class="ch-project__section space-y-6">
+  <div class="grid items-start gap-6 md:grid-cols-3">
+    <ProjectFigure
+      src={socialImg}
+      alt="PlugStreaming social media and station news feed integration"
+      class="md:col-span-2"
+    />
+    <ProjectFigure
+      src={chatImg}
+      alt="PlugStreaming real-time listener and studio chat interface"
+      class="md:col-span-1"
+    />
+  </div>
+
+I also integrated station social feeds and blogs directly into the player alongside a real-time chat module connecting listeners directly with on-air hosts and studio staff.
+
+</div>

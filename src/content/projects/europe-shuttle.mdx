@@ -1,0 +1,96 @@
+---
+title: Europe Shuttle
+subtitle: Travel made Easy
+year: '2019'
+role: Brand Identity, UX/UI & Frontend Architecture
+client: Europe Shuttle
+short: Improving Europe Shuttle's customer experience through a complete redesign of their brand identity and B2C/B2B booking flows.
+tags:
+  - Branding
+  - Web Design
+  - Frontend Strategy
+heroImage: ../../assets/projects/europe-shuttle/hero.png
+heroBgColor: '#FFB21E'
+thumbnail: ../../assets/projects/europe-shuttle/thumbnail.png
+order: 2
+featured: true
+---
+
+import { Image } from 'astro:assets'
+import ProjectFigure from '../../components/project/ProjectFigure.astro'
+import europeShuttleLogo from '../../assets/projects/europe-shuttle/logo.png'
+import esLogoShowcase from '../../assets/projects/europe-shuttle/logo-showcase.png'
+import brandColors from '../../assets/projects/europe-shuttle/brand-colors.png'
+import brandTypography from '../../assets/projects/europe-shuttle/brand-typography.png'
+import deviceMockup from '../../assets/projects/europe-shuttle/device-mockup.png'
+import websiteMockup from '../../assets/projects/europe-shuttle/website-mockup.png'
+
+<div class="ch-project__logos">
+  <Image
+    src={europeShuttleLogo}
+    alt="Europe Shuttle logo"
+    format="webp"
+    quality={90}
+  />
+</div>
+
+<div class="ch-project__intro">
+  <div class="ch-project__section">
+
+## About Europe Shuttle.
+
+Europe Shuttle is an Estonian-based company specializing in worldwide port and airport transfers. Having surpassed 1,900 curated experiences on Viator (a TripAdvisor company), they established themselves as one of Viator's leading global suppliers.
+
+  </div>
+
+  <div class="ch-project__section">
+
+## The Challenge.
+
+Operating across 97 countries in vehicles ranging from sedans to minibuses—and even bespoke private experiences—Europe Shuttle had outgrown its original visual identity. Worse, their public B2C reservation flow was high-friction, making it difficult and sometimes impossible for travelers to complete bookings cleanly.
+
+  </div>
+
+  <div class="ch-project__section">
+
+## The Solution.
+
+I directed in-depth market and customer research to understand how travelers perceived the brand and where drop-offs occurred. Using those insights, I redesigned the B2C reservation flow end to end and defined the Vue.js/GraphQL architecture and mentoring plan for their in-house team.
+
+  </div>
+</div>
+
+<div class="ch-project__section space-y-6">
+
+## The Outcome.
+
+I designed a refreshed logo and cohesive brand style guide to align Europe Shuttle's public presence with the quality of their global service.
+
+  <ProjectFigure
+    src={esLogoShowcase}
+    alt="Europe Shuttle refreshed logo presentation"
+  />
+  <ProjectFigure
+    src={brandColors}
+    alt="Europe Shuttle brand color system"
+  />
+  <ProjectFigure
+    src={brandTypography}
+    alt="Europe Shuttle brand typography guidelines"
+  />
+  <ProjectFigure
+    src={deviceMockup}
+    alt="Europe Shuttle booking interface shown across desktop and mobile devices"
+  />
+</div>
+
+<div class="ch-project__section space-y-6">
+
+Focusing on traveler comfort, clarity, and conversion, the redesigned booking flow simplified route selection, vehicle comparison, and Stripe/PayPal checkout—paired with technical mentoring in Dockerized infrastructure and frontend architecture for their engineering team.
+
+  <ProjectFigure
+    src={websiteMockup}
+    alt="Europe Shuttle redesigned B2C booking website mockup"
+    caption="Redesigned B2C booking homepage and streamlined reservation flow."
+  />
+</div>

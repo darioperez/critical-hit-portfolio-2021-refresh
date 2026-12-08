@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Red Rose Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: #cb252f;
+  --color-brand-hover: #a81e27;
+  --color-brand-bright: #ef3e4a;
+  --color-obsidian: #09090b;
+  --color-obsidian-elevated: #141418;
+  --color-stone-surface: #efebec;
+  --color-ink: #111113;
+  --color-ink-muted: #52525b;
+  --color-ink-dark-muted: #a1a1aa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-bright);
+    outline-offset: 3px;
+  }
+}
+
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Subtle obsidian grid background for Hero & WebGL Stage */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Case Study Prose & Gallery Styling */
+.case-study-prose {
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.case-study-prose .ch-project__logos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 3rem 1.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgb(17 17 19 / 0.1);
+}
+
+@media (min-width: 768px) {
+  .case-study-prose .ch-project__logos {
+    flex-direction: row;
+    gap: 3.5rem;
+    padding: 4rem 0;
+  }
+}
+
+.case-study-prose .ch-project__logos img {
+  max-height: 4.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.case-study-prose .ch-project__intro {
+  margin-bottom: 3.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .case-study-prose .ch-project__intro {
+    padding-left: 10rem;
+  }
+}
+
+.case-study-prose .ch-project__section {
+  margin-bottom: 3.5rem;
+}
+
+.case-study-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  line-height: 1.25;
+  margin-bottom: 0.875rem;
+  color: var(--color-ink);
+}
+
+.case-study-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+}
+
+.case-study-prose p {
+  margin-bottom: 1.25rem;
+  color: #27272a;
+}
+
+.case-study-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Native <dialog> lightbox */
+dialog.ch-lightbox::backdrop {
+  background: rgb(9 9 11 / 0.88);
+  backdrop-filter: blur(6px);
+}
+
+/* View Transitions polish */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Print Stylesheet for /resume */
+@media print {
+  @page {
+    margin: 0.5in 0.55in;
+    size: letter;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111113 !important;
+    font-size: 10pt;
+  }
+
+  .no-print,
+  header[data-site-nav],
+  footer[data-site-footer] {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111113 !important;
+    text-decoration: none !important;
+  }
+}
