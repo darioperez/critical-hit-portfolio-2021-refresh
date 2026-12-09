@@ -17,7 +17,8 @@ const isEven = index % 2 === 1
     class="group block rounded-2xl focus-visible:outline-none"
   >
     <div
-      class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-shadow duration-300 group-hover:shadow-xl"
+      data-webgl-card
+      class="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-shadow duration-300 group-hover:shadow-xl"
     >
       <Image
         src={project.data.thumbnail}
@@ -29,7 +30,7 @@ const isEven = index % 2 === 1
         loading="lazy"
         decoding="async"
         transition:name={`project-hero-${project.id}`}
-        class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        class="aspect-[16/10] w-full object-cover"
       />
     </div>
 
@@ -60,3 +61,23 @@ const isEven = index % 2 === 1
     </div>
   </a>
 </article>
+
+<script>
+  const bootCardShaders = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (!document.querySelector('[data-webgl-card]')) return
+
+    void import('@/scripts/webgl/card-hover-shader').then(
+      ({ initCardHoverShaders }) => {
+        initCardHoverShaders()
+      },
+    )
+  }
+
+  bootCardShaders()
+  if (document.documentElement.dataset.webglCardGlobalBound !== 'true') {
+    document.documentElement.dataset.webglCardGlobalBound = 'true'
+    document.addEventListener('astro:page-load', bootCardShaders)
+  }
+</script>
