@@ -25,19 +25,6 @@ interface PaletteItem {
   action?: () => void
 }
 
-const KONAMI_SEQUENCE = [
-  'ArrowUp',
-  'ArrowUp',
-  'ArrowDown',
-  'ArrowDown',
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowLeft',
-  'ArrowRight',
-  'b',
-  'a',
-] as const
-
 function printCharacterSheet(): void {
   if (typeof window === 'undefined' || window.__chSheetPrinted) return
   window.__chSheetPrinted = true
@@ -56,7 +43,7 @@ function printCharacterSheet(): void {
     titleStyle,
   )
   console.log(
-    '%cFRONTEND       [||||||||||] 10   DESIGN SYSTEMS [||||||||| ] 09\nWEBGL / 3D     [||||||||  ] 08   CRO & PRODUCT  [||||||||| ] 09\n\n%cCOMMANDS:%c Cmd/Ctrl+K (Console) · ↑↑↓↓←→←→BA (Blueprint) · %crollD20()%c\n%cCONTACT:%c  hi@darioperez.me',
+    '%cFRONTEND       [||||||||||] 10   DESIGN SYSTEMS [||||||||| ] 09\nWEBGL / 3D     [||||||||  ] 08   CRO & PRODUCT  [||||||||| ] 09\n\n%cCOMMANDS:%c Cmd/Ctrl+K (Console) · 5x CH Logo / v2.4 (Telemetry) · %crollD20()%c\n%cCONTACT:%c  hi@darioperez.me',
     monoStyle,
     accentStyle,
     monoStyle,
@@ -64,17 +51,6 @@ function printCharacterSheet(): void {
     monoStyle,
     accentStyle,
     monoStyle,
-  )
-}
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false
-  const tag = target.tagName
-  return (
-    tag === 'INPUT' ||
-    tag === 'TEXTAREA' ||
-    tag === 'SELECT' ||
-    target.isContentEditable
   )
 }
 
@@ -118,7 +94,6 @@ export function initEasterEggs(): void {
     '[data-close-telemetry]',
   )
 
-  const blueprintPill = document.getElementById('ch-blueprint-pill')
   const toastEl = document.getElementById('ch-hud-toast')
 
   let toastTimer: number | undefined
@@ -185,30 +160,6 @@ export function initEasterEggs(): void {
       }
     }
   })
-
-  // Blueprint Mode Toggle
-  const isBlueprintActive = () =>
-    document.documentElement.dataset.blueprintMode === 'on'
-
-  const setBlueprintMode = (active: boolean) => {
-    if (active) {
-      document.documentElement.dataset.blueprintMode = 'on'
-    } else {
-      delete document.documentElement.dataset.blueprintMode
-    }
-    if (blueprintPill) {
-      blueprintPill.hidden = !active
-    }
-    window.dispatchEvent(
-      new CustomEvent('ch:blueprint-change', { detail: { active } }),
-    )
-    playUiTick()
-    showToast(
-      active ? 'BLUEPRINT MODE // ACTIVE' : 'BLUEPRINT MODE // DISENGAGED',
-    )
-  }
-
-  blueprintPill?.addEventListener('click', () => setBlueprintMode(false))
 
   // Performance Telemetry HUD
   let telemetryRaf = 0
@@ -414,16 +365,6 @@ export function initEasterEggs(): void {
       },
     },
     {
-      id: 'act-blueprint',
-      group: 'Tactical Actions',
-      label: isBlueprintActive()
-        ? 'Exit Blueprint Mode'
-        : 'Toggle Blueprint / Token X-Ray Mode',
-      hint: 'Konami',
-      keywords: 'xray wireframe grid cad layout konami',
-      action: () => setBlueprintMode(!isBlueprintActive()),
-    },
-    {
       id: 'act-telemetry',
       group: 'Tactical Actions',
       label: telemetryHud?.hidden
@@ -611,8 +552,7 @@ export function initEasterEggs(): void {
     executeItem(filteredItems[idx])
   })
 
-  // Global keyboard shortcuts (Cmd/Ctrl+K, Palette arrows, Konami Code, Blueprint ESC)
-  const keyBuffer: string[] = []
+  // Global keyboard shortcuts (Cmd/Ctrl+K and Palette navigation)
   document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault()
@@ -651,29 +591,6 @@ export function initEasterEggs(): void {
         event.preventDefault()
         executeItem(filteredItems[activeIdx])
       }
-      return
-    }
-
-    if (event.key === 'Escape' && isBlueprintActive()) {
-      event.preventDefault()
-      setBlueprintMode(false)
-      return
-    }
-
-    if (isEditableTarget(event.target)) return
-
-    const normalized =
-      event.key.length === 1 ? event.key.toLowerCase() : event.key
-    keyBuffer.push(normalized)
-    if (keyBuffer.length > KONAMI_SEQUENCE.length) {
-      keyBuffer.shift()
-    }
-    if (
-      keyBuffer.length === KONAMI_SEQUENCE.length &&
-      KONAMI_SEQUENCE.every((code, idx) => keyBuffer[idx] === code)
-    ) {
-      keyBuffer.length = 0
-      setBlueprintMode(!isBlueprintActive())
     }
   })
 }
