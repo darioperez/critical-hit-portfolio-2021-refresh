@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { registerWebGLScene } from '@/scripts/webgl-lifecycle'
 import { createD20Mesh, type D20Theme } from '@/scripts/webgl/d20-mesh'
+import { playNat1Thud, playNat20Chime, playRollClick } from '@/scripts/sound-fx'
 
 const registeredD20Ids = new Set<string>()
 
@@ -48,6 +49,55 @@ export function initD20Stage(stageId: string): void {
     const d20 = createD20Mesh(theme)
     scene.add(d20.group)
 
+    // Nat 20 radial spark burst particles
+    const SPARK_COUNT = 28
+    const sparkPositions = new Float32Array(SPARK_COUNT * 3)
+    const sparkColors = new Float32Array(SPARK_COUNT * 3)
+    const sparkVelocities = new Float32Array(SPARK_COUNT * 3)
+    const crimson = new THREE.Color(0xef3e4a)
+    const silver = new THREE.Color(0xf4f4f5)
+    for (let i = 0; i < SPARK_COUNT; i++) {
+      const c = i % 3 === 0 ? silver : crimson
+      sparkColors[i * 3] = c.r
+      sparkColors[i * 3 + 1] = c.g
+      sparkColors[i * 3 + 2] = c.b
+    }
+    const sparkGeo = new THREE.BufferGeometry()
+    const sparkPosAttr = new THREE.BufferAttribute(sparkPositions, 3)
+    sparkGeo.setAttribute('position', sparkPosAttr)
+    sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkColors, 3))
+    const sparkMat = new THREE.PointsMaterial({
+      size: 0.085,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+    const sparks = new THREE.Points(sparkGeo, sparkMat)
+    sparks.visible = false
+    scene.add(sparks)
+    let sparkLife = 0
+
+    const triggerSparkBurst = () => {
+      for (let i = 0; i < SPARK_COUNT; i++) {
+        const theta = (i / SPARK_COUNT) * Math.PI * 2 + Math.random() * 0.4
+        const phi = (Math.random() - 0.5) * Math.PI * 0.75
+        const speed = 2.2 + Math.random() * 2.4
+        const i3 = i * 3
+        sparkPositions[i3] = Math.cos(theta) * 0.15
+        sparkPositions[i3 + 1] = Math.sin(theta) * 0.15
+        sparkPositions[i3 + 2] = 0.35
+        sparkVelocities[i3] = Math.cos(theta) * Math.cos(phi) * speed
+        sparkVelocities[i3 + 1] = Math.sin(theta) * Math.cos(phi) * speed
+        sparkVelocities[i3 + 2] = Math.sin(phi) * speed * 0.8
+      }
+      sparkPosAttr.needsUpdate = true
+      sparkLife = 1.0
+      sparkMat.opacity = 1
+      sparks.visible = true
+    }
+
     const pointerNdc = new THREE.Vector2(0, 0)
     const targetPointerNdc = new THREE.Vector2(0, 0)
 
@@ -69,6 +119,7 @@ export function initD20Stage(stageId: string): void {
     let elapsed = 0
     let readoutTimer: number | undefined
     let pulseTimer: number | undefined
+    let missTimer: number | undefined
 
     const syncSize = () => {
       const rect = container.getBoundingClientRect()
@@ -84,21 +135,55 @@ export function initD20Stage(stageId: string): void {
     }
 
     const showReadout = (face: number) => {
+      const isCrit = face === 20
+      const isMiss = face === 1
+
+      if (isCrit) {
+        playNat20Chime()
+        triggerSparkBurst()
+      } else if (isMiss) {
+        playNat1Thud()
+        if (wrapper) {
+          wrapper.classList.remove('d20-miss-shake')
+          void (wrapper as HTMLElement).offsetWidth
+          wrapper.classList.add('d20-miss-shake')
+          window.clearTimeout(missTimer)
+          missTimer = window.setTimeout(() => {
+            wrapper.classList.remove('d20-miss-shake')
+          }, 600)
+        }
+      }
+
       if (!readoutEl) return
 
-      const isCrit = face === 20
       readoutEl.textContent = isCrit
         ? 'NAT 20 // CRITICAL HIT'
-        : `ROLLED ${face}`
+        : isMiss
+          ? 'NAT 1 // CRITICAL MISS — ROLLING BACK...'
+          : `ROLLED ${face}`
       readoutEl.classList.remove('opacity-0')
       readoutEl.classList.add('opacity-100')
 
-      if (theme === 'dark') {
-        readoutEl.classList.toggle('text-brand-bright', isCrit)
-        readoutEl.classList.toggle('text-ink-dark-muted', !isCrit)
+      readoutEl.classList.remove(
+        'text-brand-bright',
+        'text-brand',
+        'text-amber-300',
+        'text-amber-700',
+        'text-ink-dark-muted',
+        'text-ink-muted',
+      )
+      if (isCrit) {
+        readoutEl.classList.add(
+          theme === 'dark' ? 'text-brand-bright' : 'text-brand',
+        )
+      } else if (isMiss) {
+        readoutEl.classList.add(
+          theme === 'dark' ? 'text-amber-300' : 'text-amber-700',
+        )
       } else {
-        readoutEl.classList.toggle('text-brand', isCrit)
-        readoutEl.classList.toggle('text-ink-muted', !isCrit)
+        readoutEl.classList.add(
+          theme === 'dark' ? 'text-ink-dark-muted' : 'text-ink-muted',
+        )
       }
 
       if (isCrit && pulseEl) {
@@ -136,6 +221,7 @@ export function initD20Stage(stageId: string): void {
 
     const triggerRoll = (impulse?: THREE.Vector2) => {
       hideReadout()
+      playRollClick()
       const targetFace = pickRandomFace()
       d20.rollToFace(targetFace, impulse, showReadout)
     }
@@ -223,6 +309,21 @@ export function initD20Stage(stageId: string): void {
       pointerNdc.lerp(targetPointerNdc, pointerSmooth)
 
       d20.update(dt, elapsed, { isHovered, pointerNdc })
+
+      if (sparkLife > 0) {
+        const drag = Math.exp(-3.2 * dt)
+        for (let i = 0; i < SPARK_COUNT * 3; i++) {
+          sparkPositions[i] += sparkVelocities[i] * dt
+          sparkVelocities[i] *= drag
+        }
+        sparkPosAttr.needsUpdate = true
+        sparkLife = Math.max(0, sparkLife - dt * 1.45)
+        sparkMat.opacity = sparkLife
+        if (sparkLife === 0) {
+          sparks.visible = false
+        }
+      }
+
       renderer.render(scene, camera)
 
       if (!hasRevealed) {
@@ -270,7 +371,21 @@ export function initD20Stage(stageId: string): void {
     )
     intersectionObserver.observe(container)
 
+    const onExternalRoll = (event: Event) => {
+      const detail = (event as CustomEvent<{ face?: number }>).detail
+      hideReadout()
+      playRollClick()
+      const targetFace =
+        typeof detail?.face === 'number' &&
+        detail.face >= 1 &&
+        detail.face <= 20
+          ? detail.face
+          : pickRandomFace()
+      d20.rollToFace(targetFace, undefined, showReadout)
+    }
+
     document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('ch:roll-d20', onExternalRoll)
 
     if (trigger) {
       trigger.addEventListener('pointerenter', onPointerEnter)
@@ -291,9 +406,11 @@ export function initD20Stage(stageId: string): void {
       }
       window.clearTimeout(readoutTimer)
       window.clearTimeout(pulseTimer)
+      window.clearTimeout(missTimer)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
       document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('ch:roll-d20', onExternalRoll)
 
       if (trigger) {
         trigger.removeEventListener('pointerenter', onPointerEnter)
@@ -310,6 +427,8 @@ export function initD20Stage(stageId: string): void {
       }
 
       d20.dispose()
+      sparkGeo.dispose()
+      sparkMat.dispose()
       renderer.dispose()
       renderer.domElement.remove()
     }

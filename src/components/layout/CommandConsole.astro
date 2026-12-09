@@ -1,0 +1,130 @@
+---
+
+---
+
+<div transition:persist="command-console">
+  <!-- Dungeon Master Command Palette -->
+  <div
+    id="ch-command-palette"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ch-cmd-title"
+    hidden
+    class="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm sm:pt-28"
+  >
+    <h2 id="ch-cmd-title" class="sr-only">
+      Command Console — Quick Navigation and Tactical Actions
+    </h2>
+
+    <div data-cmd-backdrop class="fixed inset-0" aria-hidden="true"></div>
+
+    <div
+      class="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-obsidian-elevated text-white shadow-2xl"
+    >
+      <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+        <svg
+          class="h-4 w-4 shrink-0 text-brand-bright"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 9l3 3-3 3m5 0h3"></path>
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        </svg>
+        <label for="ch-cmd-input" class="sr-only">Search commands</label>
+        <input
+          id="ch-cmd-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Jump to route, Craft Lab demo, or tactical command..."
+          class="w-full bg-transparent font-mono text-sm text-white placeholder:text-ink-dark-muted focus:outline-none"
+        />
+        <button
+          type="button"
+          data-close-command-console
+          class="shrink-0 rounded-md border border-white/15 px-2 py-0.5 font-mono text-[11px] text-ink-dark-muted transition-colors hover:border-white/35 hover:text-white"
+        >
+          ESC
+        </button>
+      </div>
+
+      <div
+        id="ch-cmd-list"
+        role="listbox"
+        aria-label="Command palette options"
+        class="max-h-80 overflow-y-auto p-2"
+      >
+      </div>
+
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-obsidian/70 px-4 py-2.5 font-mono text-[11px] text-ink-dark-muted"
+      >
+        <span>↑↓ Navigate · ↵ Execute · ESC Close</span>
+        <span data-cmd-sound-pill>SFX: ON</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Performance Telemetry HUD -->
+  <aside
+    id="ch-telemetry-hud"
+    aria-label="Performance telemetry HUD"
+    hidden
+    class="fixed right-4 bottom-4 z-40 rounded-xl border border-white/15 bg-obsidian/95 px-3.5 py-2.5 font-mono text-[11px] text-ink-dark-muted shadow-2xl backdrop-blur-md"
+  >
+    <div class="mb-2 flex items-center justify-between gap-4">
+      <span
+        class="flex items-center gap-1.5 font-semibold tracking-wider text-white uppercase"
+      >
+        <span
+          class="h-1.5 w-1.5 rounded-full bg-brand-bright"
+          aria-hidden="true"></span>
+        TELEMETRY HUD
+      </span>
+      <button
+        type="button"
+        data-close-telemetry
+        aria-label="Close telemetry HUD"
+        class="rounded px-1 text-ink-dark-muted transition-colors hover:text-white"
+      >
+        ×
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+      <div>FPS: <span data-telemetry-fps class="text-white">--</span></div>
+      <div>VIEW: <span data-telemetry-vp class="text-white">--</span></div>
+      <div>WEBGL: <span data-telemetry-gl class="text-white">--</span></div>
+      <div>
+        MOTION: <span data-telemetry-motion class="text-white">--</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Blueprint Exit Pill -->
+  <button
+    id="ch-blueprint-pill"
+    type="button"
+    data-exit-blueprint
+    hidden
+    class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border border-sky-400/50 bg-obsidian/95 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-sky-300 uppercase shadow-lg backdrop-blur-md transition-colors hover:border-sky-300 hover:text-white"
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+    BLUEPRINT MODE // ESC TO EXIT
+  </button>
+
+  <!-- Ephemeral Tactical Toast -->
+  <div
+    id="ch-hud-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-obsidian/95 px-4 py-2 font-mono text-xs text-white shadow-2xl backdrop-blur-md"
+  >
+  </div>
+</div>
