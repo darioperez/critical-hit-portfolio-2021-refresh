@@ -7,6 +7,7 @@ import {
   toggleSoundEnabled,
 } from '@/scripts/sound-fx'
 import { siteConfig } from '@/data/site'
+import { trackEvent } from '@/scripts/analytics'
 
 declare global {
   interface Window {
@@ -395,6 +396,7 @@ export function initEasterEggs(): void {
       action: () => {
         void navigator.clipboard?.writeText(siteConfig.email)
         playUiTick()
+        trackEvent('copy-email')
         showToast(`COPIED // ${siteConfig.email}`)
       },
     },
@@ -478,6 +480,7 @@ export function initEasterEggs(): void {
     renderList()
     palette.hidden = false
     playUiTick()
+    trackEvent('command-palette-open')
     window.requestAnimationFrame(() => input.focus())
   }
 

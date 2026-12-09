@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { registerWebGLScene } from '@/scripts/webgl-lifecycle'
 import { createD20Mesh, type D20Theme } from '@/scripts/webgl/d20-mesh'
 import { playNat1Thud, playNat20Chime, playRollClick } from '@/scripts/sound-fx'
+import { trackEvent } from '@/scripts/analytics'
 
 const registeredD20Ids = new Set<string>()
 
@@ -137,10 +138,12 @@ export function initD20Stage(stageId: string): void {
     const showReadout = (face: number) => {
       const isCrit = face === 20
       const isMiss = face === 1
+      trackEvent('d20-roll')
 
       if (isCrit) {
         playNat20Chime()
         triggerSparkBurst()
+        trackEvent('d20-nat20')
       } else if (isMiss) {
         playNat1Thud()
         if (wrapper) {

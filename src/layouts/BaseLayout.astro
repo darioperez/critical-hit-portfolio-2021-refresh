@@ -27,6 +27,9 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString()
 const resolvedOgImage = new URL(ogImage, siteConfig.siteUrl).toString()
+const umamiWebsiteId =
+  import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ||
+  '65f8b9d4-c7bc-458f-9b1e-b4090bd5814a'
 
 const personJsonLd = isHome
   ? JSON.stringify({
@@ -88,6 +91,18 @@ const personJsonLd = isHome
       )
     }
 
+    {
+      import.meta.env.PROD && umamiWebsiteId && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiWebsiteId}
+          data-domains="darioperez.me,www.darioperez.me"
+        />
+      )
+    }
+
     <ClientRouter />
   </head>
   <body class="min-h-screen bg-obsidian text-ink antialiased">
@@ -111,8 +126,10 @@ const personJsonLd = isHome
     <script>
       import { initEasterEggs } from '@/scripts/easter-eggs'
       import { initScrollChoreography } from '@/scripts/scroll-choreography'
+      import { initAnalyticsTracking } from '@/scripts/analytics'
       initEasterEggs()
       initScrollChoreography()
+      initAnalyticsTracking()
     </script>
 
     <script>
