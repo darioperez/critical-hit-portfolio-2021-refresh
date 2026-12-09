@@ -42,7 +42,7 @@ export const experienceItems: ExperienceItem[] = [
     questCode: 'QUEST 02 // 2024–2026',
     period: 'Jul 2024 – Feb 2026',
     company: 'FUN Token Hubs',
-    role: 'Senior Interaction & Full-Stack Frontend Engineer',
+    role: 'Senior Frontend & Full-Stack Engineer',
     location: 'New York, US · Remote',
     summary:
       'Built production web apps, interactive games, AI asset tooling, and backend media pipelines across an ecosystem serving 100,000+ unique players.',
@@ -70,7 +70,7 @@ export const experienceItems: ExperienceItem[] = [
     role: 'Senior UI/UX Designer & Design Engineer',
     location: 'US · Remote',
     summary:
-      'Led UX architecture, multi-thousand-variant design systems, and WebGL motion experiences across venture-backed Web3, security, and DeFi platforms.',
+      'Led UX architecture, large-scale Storybook design systems, and WebGL motion experiences across venture-backed Web3, security, and DeFi platforms.',
     metrics: ['56+ Components', '1,500+ Variants', '$6.5M Venture Funded'],
     highlights: [
       'TestMachine: Conducted heuristic audits, user interviews, and usability testing; architected a 56+ base component / 1,500+ variant Storybook design system integrated with SvelteKit, GraphQL, and MongoDB.',

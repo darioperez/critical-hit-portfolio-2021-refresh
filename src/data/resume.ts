@@ -158,7 +158,7 @@ export const resumeTracks: Record<ResumeTrackId, ResumeTrack> = {
         title: 'Senior Frontend Developer',
         meta: 'US · Remote · Jan 2023 – Jul 2024',
         bullets: [
-          'TestMachine: Led SvelteKit/TypeScript frontend architecture, GraphQL/MongoDB service integrations, and automated testing in Docker, building a 56+ base component / 1,500+ variant Storybook design system still actively extended across the platform that secured $6.5M in venture funding.',
+          'TestMachine: Led SvelteKit/TypeScript frontend architecture, GraphQL/MongoDB integrations, and Dockerized tests—shipping a 56+ component / 1,500+ variant Storybook design system for the $6.5M venture-backed platform.',
           'Omnilane: Owned visual branding, UX/UI, and SSR/SSG Next.js frontend engineering using TypeScript, GSAP, Framer Motion, Three.js, and WebGL.',
           'Hatom & Soul: Engineered choreographed motion and synchronized audio interfaces in Next.js, Framer Motion, and Three.js for flagship DeFi protocols.',
         ],
@@ -334,7 +334,7 @@ export const resumeTracks: Record<ResumeTrackId, ResumeTrack> = {
         title: 'Senior Full-Stack & Frontend Developer',
         meta: 'US · Remote · Jan 2023 – Jul 2024',
         bullets: [
-          'TestMachine: Integrated SvelteKit/TypeScript frontends with GraphQL, MongoDB, and AWS/Node.js services in Docker with automated testing, and built a 56+ base component / 1,500+ variant Storybook library still actively extended across the platform that secured $6.5M in venture funding.',
+          'TestMachine: Integrated SvelteKit/TypeScript frontends with GraphQL, MongoDB, and AWS/Node.js services in Docker, shipping a 56+ component / 1,500+ variant Storybook library for the $6.5M venture-backed platform.',
           'Omnilane & Hatom/Soul: Shipped production Next.js and Node.js applications deployed on Vercel with CI/CD pipelines across interactive and AI-integrated client products.',
         ],
       },
@@ -485,7 +485,7 @@ export const resumeTracks: Record<ResumeTrackId, ResumeTrack> = {
         title: 'Senior UI/UX Designer & Design Engineer',
         meta: 'US · Remote · Jan 2023 – Jul 2024',
         bullets: [
-          'TestMachine: Ran heuristic audits, user interviews, moderated usability testing, and information taxonomy to own end-to-end UI/UX; built a 56+ base component / 1,500+ variant Storybook design system still actively extended across the platform that secured $6.5M in venture funding.',
+          'TestMachine: Ran heuristic audits, user interviews, usability testing, and information taxonomy to own UI/UX—building a 56+ component / 1,500+ variant Storybook design system for the $6.5M venture-backed platform.',
           'Omnilane: Owned visual branding, UX/UI architecture, and motion choreography, delivering a cohesive identity paired with an interactive WebGL/Framer Motion web experience.',
           'Hatom & Soul: Designed and implemented choreographed motion and synchronized audio interactions across flagship DeFi protocols.',
         ],
