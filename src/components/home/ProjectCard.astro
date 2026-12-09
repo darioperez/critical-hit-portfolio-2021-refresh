@@ -16,22 +16,42 @@ const isEven = index % 2 === 1
     href={`/projects/${project.id}`}
     class="group block rounded-2xl focus-visible:outline-none"
   >
-    <div
-      data-webgl-card
-      class="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-shadow duration-300 group-hover:shadow-xl"
-    >
-      <Image
-        src={project.data.thumbnail}
-        alt={`${project.data.title} case study preview`}
-        widths={[640, 1024, 1360]}
-        sizes="(max-width: 768px) 100vw, 850px"
-        format="webp"
-        quality={86}
-        loading="lazy"
-        decoding="async"
-        transition:name={`project-hero-${project.id}`}
-        class="aspect-[16/10] w-full object-cover"
-      />
+    <div data-webgl-card-bounds>
+      <div
+        data-webgl-card
+        class="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 group-hover:border-brand/40 group-hover:shadow-xl"
+      >
+        <Image
+          src={project.data.thumbnail}
+          alt={`${project.data.title} case study preview`}
+          widths={[640, 1024, 1360]}
+          sizes="(max-width: 768px) 100vw, 850px"
+          format="webp"
+          quality={86}
+          loading="lazy"
+          decoding="async"
+          transition:name={`project-hero-${project.id}`}
+          class="aspect-[16/10] w-full object-cover"
+        />
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-3 z-10 scale-[1.03] opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+        >
+          <span
+            class="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]"
+          ></span>
+          <span
+            class="absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2 border-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]"
+          ></span>
+          <span
+            class="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]"
+          ></span>
+          <span
+            class="absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]"
+          ></span>
+        </div>
+      </div>
     </div>
 
     <div class="mt-5 flex flex-wrap items-center gap-3">

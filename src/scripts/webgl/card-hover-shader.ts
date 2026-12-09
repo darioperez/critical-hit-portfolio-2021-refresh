@@ -36,31 +36,92 @@ const FRAGMENT_SHADER = /* glsl */ `
     return (uv - 0.5) * scale + 0.5;
   }
 
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float noise2D(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float val = 0.0;
+    float amp = 0.5;
+    for (int i = 0; i < 3; i++) {
+      val += amp * noise2D(p);
+      p = p * 2.03 + vec2(17.1, 31.7);
+      amp *= 0.5;
+    }
+    return val;
+  }
+
   void main() {
     vec2 coverUv = getCoverUv(vUv, uPlaneRes, uImageRes);
+    vec3 color = texture2D(uTexture, coverUv).rgb;
 
     float aspect = uPlaneRes.x / max(uPlaneRes.y, 1.0);
-    vec2 diff = (vUv - uPointer) * vec2(aspect, 1.0);
-    float dist = length(diff);
+    vec2 foilCoord = vec2(vUv.x * aspect, vUv.y);
+    vec2 p = foilCoord * 3.1;
 
-    float rippleMask = smoothstep(0.55, 0.0, dist) * uHover;
-    float wave = sin(dist * 24.0 - uTime * 5.2) * 0.011;
-    vec2 dir = normalize(diff + 0.0001);
+    // 3-octave FBM elevation and finite-difference embossed normal
+    float eps = 0.016;
+    float elev = fbm(p);
+    float elevX = fbm(p + vec2(eps, 0.0));
+    float elevY = fbm(p + vec2(0.0, eps));
+    vec2 grad = vec2(elevX - elev, elevY - elev) / eps;
+    vec3 normal = normalize(vec3(-grad * 0.45, 1.0));
 
-    // Restrained liquid push + velocity-reactive chromatic split
-    vec2 displacedUv = coverUv + dir * rippleMask * (wave + 0.014 * uVelocity);
-    float rgbShift = (0.0022 + 0.0055 * uVelocity) * rippleMask;
+    // Subtle brushed collector's foil grain
+    float grain = sin((foilCoord.x + foilCoord.y) * 240.0 + elev * 10.0) * 0.5 + 0.5;
 
-    float r = texture2D(uTexture, displacedUv + vec2(rgbShift, 0.0)).r;
-    float g = texture2D(uTexture, displacedUv).g;
-    float b = texture2D(uTexture, displacedUv - vec2(rgbShift, 0.0)).b;
-    vec3 color = vec3(r, g, b);
+    // Overhead pointer-tracking studio light
+    vec3 surfPos = vec3(foilCoord, 0.0);
+    vec3 lightPos = vec3(uPointer.x * aspect, uPointer.y, 0.44);
+    vec3 lightVec = lightPos - surfPos;
+    float dist = length(lightVec.xy);
+    vec3 L = normalize(lightVec);
+    vec3 V = vec3(0.0, 0.0, 1.0);
+    vec3 H = normalize(L + V);
 
-    // Subtle specular sheen near cursor
-    float sheen = smoothstep(0.42, 0.0, dist) * uHover * 0.14;
-    color += vec3(1.0, 0.92, 0.93) * sheen;
+    float lightFalloff = smoothstep(0.88, 0.0, dist);
+    float spec = pow(max(dot(normal, H), 0.0), 20.0);
+    float satinSheen = lightFalloff * (0.28 + 0.72 * spec) * (0.86 + 0.14 * grain);
 
-    gl_FragColor = vec4(color, 1.0);
+    // Crisp embossed topographic contour lines with subtle lit/deboss relief
+    float iso = abs(fract(elev * 8.5 - 0.5) - 0.5);
+    float lineWidth = clamp(length(grad) * 0.14, 0.025, 0.12);
+    float contour = 1.0 - smoothstep(0.0, lineWidth, iso);
+    float bevel = dot(normalize(grad + vec2(0.0001)), L.xy);
+
+    // Silver-champagne & Critical Hit crimson metallic foil tint
+    float sweepBoost = 1.0 + 0.55 * uVelocity;
+    vec3 foilChampagne = vec3(0.96, 0.92, 0.90);
+    vec3 foilCrimson = vec3(0.937, 0.243, 0.290);
+    vec3 foilTint = mix(foilChampagne, foilCrimson, 0.26 + 0.22 * smoothstep(0.55, 0.0, dist));
+
+    float hoverMask = uHover;
+    color += foilTint * satinSheen * 0.15 * sweepBoost * hoverMask;
+    color += foilTint * contour * lightFalloff * (0.14 + 0.10 * max(bevel, 0.0)) * sweepBoost * hoverMask;
+    color -= vec3(0.05, 0.05, 0.06) * contour * lightFalloff * max(-bevel, 0.0) * hoverMask;
+
+    // Subtle pointer-weighted crimson edge gleam
+    vec2 edgeDist = min(vUv, 1.0 - vUv);
+    float border = 1.0 - smoothstep(0.0, 0.022, min(edgeDist.x * aspect, edgeDist.y));
+    float edgeLight = smoothstep(0.95, 0.0, dist);
+    color += foilCrimson * border * (0.12 + 0.24 * edgeLight) * hoverMask;
+
+    gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
   }
 `
 
@@ -77,6 +138,7 @@ function mountCardShader(card: HTMLElement): void {
 
   const img = card.querySelector<HTMLImageElement>('img')
   if (!img) return
+  const boundsEl = card.closest<HTMLElement>('[data-webgl-card-bounds]') ?? card
 
   let renderer: THREE.WebGLRenderer | null = null
   let scene: THREE.Scene | null = null
@@ -104,6 +166,8 @@ function mountCardShader(card: HTMLElement): void {
   const cleanup = () => {
     isDisposed = true
     delete card.dataset.webglCardBound
+    card.style.transform = ''
+    card.style.willChange = ''
     if (rafId !== 0) {
       window.cancelAnimationFrame(rafId)
       rafId = 0
@@ -129,7 +193,7 @@ function mountCardShader(card: HTMLElement): void {
 
   const syncSize = () => {
     if (!renderer || !material) return
-    const rect = card.getBoundingClientRect()
+    const rect = boundsEl.getBoundingClientRect()
     const w = Math.max(rect.width, 1)
     const h = Math.max(rect.height, 1)
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -139,7 +203,7 @@ function mountCardShader(card: HTMLElement): void {
   }
 
   const tick = (now: number) => {
-    if (isDisposed || !renderer || !scene || !camera || !material) {
+    if (isDisposed) {
       rafId = 0
       return
     }
@@ -154,15 +218,31 @@ function mountCardShader(card: HTMLElement): void {
     targetVelocity *= Math.exp(-5.5 * dt)
     currentVelocity += (targetVelocity - currentVelocity) * smooth
 
-    material.uniforms.uHover.value = currentHover
-    material.uniforms.uPointer.value.copy(currentPointer)
-    material.uniforms.uVelocity.value = currentVelocity
-    material.uniforms.uTime.value = elapsed
+    if (currentHover >= 0.004 || isHovering) {
+      const rotX = (currentPointer.y - 0.5) * 8 * currentHover
+      const rotY = (currentPointer.x - 0.5) * 10 * currentHover
+      const scale = 1 + 0.012 * currentHover
+      card.style.willChange = 'transform'
+      card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(3)}deg) rotateY(${rotY.toFixed(3)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`
+    } else {
+      card.style.transform = ''
+      card.style.willChange = ''
+    }
 
-    renderer.render(scene, camera)
+    if (renderer && scene && camera && material) {
+      material.uniforms.uHover.value = currentHover
+      material.uniforms.uPointer.value.copy(currentPointer)
+      material.uniforms.uVelocity.value = currentVelocity
+      material.uniforms.uTime.value = elapsed
+      renderer.render(scene, camera)
+    }
 
     if (!isHovering && currentHover < 0.004 && currentVelocity < 0.004) {
-      renderer.domElement.style.opacity = '0'
+      if (renderer) {
+        renderer.domElement.style.opacity = '0'
+      }
+      card.style.transform = ''
+      card.style.willChange = ''
       rafId = 0
       return
     }
@@ -171,7 +251,7 @@ function mountCardShader(card: HTMLElement): void {
   }
 
   const ensureLoop = () => {
-    if (rafId === 0 && renderer) {
+    if (rafId === 0 && !isDisposed) {
       lastTime = performance.now()
       rafId = window.requestAnimationFrame(tick)
     }
@@ -244,11 +324,11 @@ function mountCardShader(card: HTMLElement): void {
     scene.add(quad)
 
     resizeObserver = new ResizeObserver(syncSize)
-    resizeObserver.observe(card)
+    resizeObserver.observe(boundsEl)
     syncSize()
   }
 
-  card.addEventListener('pointerenter', () => {
+  boundsEl.addEventListener('pointerenter', () => {
     isHovering = true
     targetHover = 1
     initWebGL()
@@ -258,8 +338,8 @@ function mountCardShader(card: HTMLElement): void {
     ensureLoop()
   })
 
-  card.addEventListener('pointermove', (event) => {
-    const rect = card.getBoundingClientRect()
+  boundsEl.addEventListener('pointermove', (event) => {
+    const rect = boundsEl.getBoundingClientRect()
     if (rect.width <= 0 || rect.height <= 0) return
 
     const uvX = THREE.MathUtils.clamp(
@@ -284,7 +364,7 @@ function mountCardShader(card: HTMLElement): void {
     ensureLoop()
   })
 
-  card.addEventListener('pointerleave', () => {
+  boundsEl.addEventListener('pointerleave', () => {
     isHovering = false
     targetHover = 0
     hasMoved = false
@@ -295,6 +375,8 @@ function mountCardShader(card: HTMLElement): void {
   link?.addEventListener('click', () => {
     isHovering = false
     targetHover = 0
+    card.style.transform = ''
+    card.style.willChange = ''
     if (renderer) {
       renderer.domElement.style.opacity = '0'
     }
