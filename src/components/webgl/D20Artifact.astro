@@ -1,0 +1,145 @@
+---
+import type { D20Theme } from '@/scripts/webgl/d20-mesh'
+
+interface Props {
+  id: string
+  theme?: D20Theme
+  class?: string
+}
+
+const { id, theme = 'dark', class: className = '' } = Astro.props
+---
+
+<div
+  data-d20-wrapper
+  data-d20-stage-id={id}
+  class={`flex flex-col items-center ${className}`}
+>
+  <div
+    class="relative flex h-40 w-40 items-center justify-center sm:h-44 sm:w-44"
+  >
+    <div
+      data-d20-pulse
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-2 rounded-full border-2 border-brand-bright opacity-0"
+    >
+    </div>
+
+    {
+      theme === 'light' && (
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-3 h-4 w-24 rounded-full bg-black/15 blur-md"
+        />
+      )
+    }
+
+    <button
+      type="button"
+      data-d20-trigger
+      aria-label="Roll 3D obsidian 20-sided die"
+      class="relative block h-full w-full cursor-grab touch-none rounded-full active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-brand-bright"
+    >
+      <div
+        data-webgl-stage={id}
+        data-d20-theme={theme}
+        aria-hidden="true"
+        class="pointer-events-none relative h-full w-full"
+      >
+        {
+          /* Static fallback visible under prefers-reduced-motion or before WebGL fades in */
+        }
+        <div
+          data-d20-fallback
+          class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity duration-300"
+        >
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 80 80"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <polygon
+              points="40,4 73,22 73,58 40,76 7,58 7,22"
+              fill="#121218"
+              stroke={theme === 'dark' ? '#EF3E4A' : '#CB252F'}
+              stroke-width="2"></polygon>
+            <g transform="translate(26, 26) scale(0.7)">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M3.49692e-07 0H7.99995H8H16V8H8L7.99995 8H0L3.49692e-07 0ZM8 8V16V24L0 24V16L3.49692e-07 8H8ZM24 0V8L16 8V0H24Z"
+                fill="#EF3E4A"></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M40 0V8L32 8V0H40ZM24 16V24L16 24V16H24ZM24 16L23.9999 8H31.9999V16L24 16ZM16 32V24H7.99995L7.99995 32L3.49692e-07 32L0 40L8 40V32L16 32Z"
+                fill="#EF3E4A"></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M40 16V24L32 24V16H40ZM40 24V32V40H32V32V24H40ZM24 32H16L16 40H24H24H32V32H24H24Z"
+                fill="#EF3E4A"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <p
+    data-d20-readout
+    aria-live="polite"
+    class={`hud-label mt-1 h-5 text-[11px] opacity-0 transition-opacity duration-300 ${
+      theme === 'dark' ? 'text-ink-dark-muted' : 'text-ink-muted'
+    }`}
+  >
+  </p>
+</div>
+
+<script>
+  let activeD20Observer: IntersectionObserver | null = null
+
+  const setupD20Stages = () => {
+    activeD20Observer?.disconnect()
+    activeD20Observer = null
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    const wrappers = document.querySelectorAll<HTMLElement>(
+      '[data-d20-stage-id]',
+    )
+    if (!wrappers.length) return
+
+    activeD20Observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const el = entry.target as HTMLElement
+          const stageId = el.dataset.d20StageId
+          if (!stageId) continue
+
+          activeD20Observer?.unobserve(el)
+          void import('@/scripts/webgl/d20-scene').then(({ initD20Stage }) => {
+            initD20Stage(stageId)
+          })
+        }
+      },
+      { rootMargin: '200px' },
+    )
+
+    wrappers.forEach((wrapper) => {
+      activeD20Observer?.observe(wrapper)
+    })
+  }
+
+  setupD20Stages()
+  if (document.documentElement.dataset.d20GlobalBound !== 'true') {
+    document.documentElement.dataset.d20GlobalBound = 'true'
+    document.addEventListener('astro:page-load', setupD20Stages)
+  }
+</script>

@@ -145,6 +145,28 @@ dialog.ch-lightbox::backdrop {
   backdrop-filter: blur(6px);
 }
 
+/* Nat 20 Critical Hit expanding crimson ring */
+@keyframes d20-crit-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.68);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.d20-crit-pulse {
+  animation: d20-crit-ring 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d20-crit-pulse {
+    animation: none;
+  }
+}
+
 /* View Transitions polish */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
