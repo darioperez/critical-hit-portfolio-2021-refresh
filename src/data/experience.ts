@@ -9,6 +9,10 @@ export interface ExperienceItem {
   metrics: string[]
   highlights: string[]
   stack: string[]
+  labLink?: {
+    label: string
+    href: string
+  }
 }
 
 export const experienceItems: ExperienceItem[] = [
@@ -36,6 +40,10 @@ export const experienceItems: ExperienceItem[] = [
       'Shopify Plus',
       'Docker',
     ],
+    labLink: {
+      label: 'Explore Bayesian CRO demo →',
+      href: '/lab#bayesian-cro',
+    },
   },
   {
     id: 'fun-token-hubs',
@@ -61,6 +69,10 @@ export const experienceItems: ExperienceItem[] = [
       'Node.js',
       'Wagmi / Reown',
     ],
+    labLink: {
+      label: 'Inspect WebGL shaders in Lab →',
+      href: '/lab#shader-inspector',
+    },
   },
   {
     id: 'ratherlabs',
@@ -86,6 +98,10 @@ export const experienceItems: ExperienceItem[] = [
       'Framer Motion',
       'GraphQL',
     ],
+    labLink: {
+      label: 'Explore Shader & Token Lab →',
+      href: '/lab#shader-inspector',
+    },
   },
   {
     id: 'tropykus',
@@ -126,6 +142,10 @@ export const experienceItems: ExperienceItem[] = [
       'Storybook',
       'Shopify Plus',
     ],
+    labLink: {
+      label: 'Explore Design Token Matrix →',
+      href: '/lab#token-matrix',
+    },
   },
   {
     id: 'sadana',

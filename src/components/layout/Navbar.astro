@@ -73,6 +73,13 @@ import { siteConfig } from '@/data/site'
         Capabilities
       </a>
       <a
+        href="/lab"
+        data-nav-link
+        class="font-display text-sm font-bold tracking-wider text-ink-dark-muted uppercase transition-colors hover:text-white"
+      >
+        Lab
+      </a>
+      <a
         href="/resume"
         data-nav-link
         class="font-display text-sm font-bold tracking-wider text-ink-dark-muted uppercase transition-colors hover:text-white"
@@ -156,6 +163,13 @@ import { siteConfig } from '@/data/site'
         Capabilities
       </a>
       <a
+        href="/lab"
+        data-mobile-nav-link
+        class="rounded-lg px-2 py-2 font-display text-base font-bold tracking-wider text-white uppercase transition-colors hover:bg-white/5"
+      >
+        Lab
+      </a>
+      <a
         href="/resume"
         data-mobile-nav-link
         class="rounded-lg px-2 py-2 font-display text-base font-bold tracking-wider text-white uppercase transition-colors hover:bg-white/5"
@@ -215,11 +229,12 @@ import { siteConfig } from '@/data/site'
       document
         .querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
         .forEach((link) => {
-          const isResume =
-            link.getAttribute('href') === '/resume' &&
-            currentPath.startsWith('/resume')
-          link.classList.toggle('text-white', isResume)
-          link.classList.toggle('text-ink-dark-muted', !isResume)
+          const href = link.getAttribute('href')
+          const isActive =
+            (href === '/resume' && currentPath.startsWith('/resume')) ||
+            (href === '/lab' && currentPath.startsWith('/lab'))
+          link.classList.toggle('text-white', isActive)
+          link.classList.toggle('text-ink-dark-muted', !isActive)
         })
     }
 

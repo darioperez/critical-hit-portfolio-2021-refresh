@@ -88,6 +88,16 @@ import { siteConfig } from '@/data/site'
                   </span>
                 ))}
               </div>
+              {item.labLink && (
+                <div class="mt-4">
+                  <a
+                    href={item.labLink.href}
+                    class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-brand underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  >
+                    {item.labLink.label}
+                  </a>
+                </div>
+              )}
             </div>
           </article>
         ))

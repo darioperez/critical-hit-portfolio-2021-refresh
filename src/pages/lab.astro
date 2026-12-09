@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ShaderInspector from '@/components/lab/ShaderInspector.astro'
+import BayesianExplorer from '@/components/lab/BayesianExplorer.astro'
+import TokenMatrix from '@/components/lab/TokenMatrix.astro'
+import { siteConfig } from '@/data/site'
+---
+
+<BaseLayout
+  title="Craft Lab — Darío Pérez"
+  description="Interactive frontend engineering workbench: live Three.js GLSL shader inspector, Bayesian CRO posterior explorer, and multi-brand design token matrix."
+>
+  <section
+    class="obsidian-grid relative overflow-hidden bg-obsidian pt-32 pb-16 sm:pt-40 sm:pb-20"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-brand/15 blur-3xl"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-6xl px-6">
+      <p class="hud-label text-brand">LAB // INTERACTIVE WORKBENCH</p>
+      <h1
+        class="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
+      >
+        Craft Lab
+      </h1>
+      <p
+        class="mt-4 max-w-2xl text-base leading-relaxed text-ink-dark-muted sm:text-lg"
+      >
+        Interactive NDA-safe engineering slices distilled from my production
+        work across WebGL rendering, Bayesian CRO analytics, and multi-brand
+        design systems.
+      </p>
+
+      <nav
+        aria-label="Lab experiments"
+        class="mt-8 flex flex-wrap items-center gap-3"
+      >
+        <a
+          href="#shader-inspector"
+          class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs text-white transition-colors hover:border-brand hover:bg-brand"
+        >
+          01 / Shader Inspector
+        </a>
+        <a
+          href="#bayesian-cro"
+          class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs text-white transition-colors hover:border-brand hover:bg-brand"
+        >
+          02 / Bayesian CRO
+        </a>
+        <a
+          href="#token-matrix"
+          class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs text-white transition-colors hover:border-brand hover:bg-brand"
+        >
+          03 / Design Token Matrix
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="bg-obsidian pb-24 sm:pb-32">
+    <div class="mx-auto max-w-6xl space-y-12 px-6">
+      <ShaderInspector />
+      <BayesianExplorer />
+      <TokenMatrix />
+
+      <section
+        aria-label="Explore full case studies"
+        class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-obsidian-elevated p-8 sm:flex-row sm:items-center"
+      >
+        <div>
+          <p class="hud-label text-brand">NEXT STEP // CASE STUDIES</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white">
+            Want to see full product architecture &amp; outcomes?
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/#work"
+            class="inline-flex items-center rounded-full bg-white px-5 py-2.5 font-display text-sm font-bold tracking-wider text-obsidian uppercase transition-colors hover:bg-brand hover:text-white"
+          >
+            Case Studies
+          </a>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="inline-flex items-center rounded-full border border-white/20 px-5 py-2.5 font-display text-sm font-bold tracking-wider text-white uppercase transition-colors hover:border-white"
+          >
+            Let's Talk
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

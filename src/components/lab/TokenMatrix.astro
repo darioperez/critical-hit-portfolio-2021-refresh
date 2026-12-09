@@ -1,0 +1,636 @@
+---
+
+---
+
+<section
+  id="token-matrix"
+  aria-labelledby="token-matrix-heading"
+  class="scroll-mt-24 rounded-3xl border border-white/10 bg-obsidian-elevated p-6 sm:p-8 lg:p-10"
+>
+  <div
+    class="flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between"
+  >
+    <div>
+      <p class="hud-label text-brand">
+        EXPERIMENT 03 // DESIGN SYSTEMS &amp; TOKENS
+      </p>
+      <h2
+        id="token-matrix-heading"
+        class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl"
+      >
+        Multi-Brand Design Token Matrix
+      </h2>
+      <p
+        class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-dark-muted sm:text-base"
+      >
+        Live multi-theme token architecture modeled on enterprise Storybook
+        systems (JIBE eCommerce, RatherLabs TestMachine). Switch brand themes,
+        polarity, geometry, and spacing while verifying real-time WCAG contrast.
+      </p>
+    </div>
+    <span
+      class="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-ink-dark-muted"
+    >
+      CSS Custom Properties · WCAG 2.1
+    </span>
+  </div>
+
+  <!-- Token Axis Selectors -->
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <span class="hud-label block text-ink-dark-muted">Brand Theme</span>
+      <div class="mt-2 grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          data-tm-brand="critical-hit"
+          aria-pressed="true"
+          class="rounded-lg border border-brand bg-brand px-2.5 py-1.5 text-left font-mono text-xs text-white transition-colors"
+        >
+          Critical Hit
+        </button>
+        <button
+          type="button"
+          data-tm-brand="alpine-outdoor"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-left font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Alpine
+        </button>
+        <button
+          type="button"
+          data-tm-brand="fintech-trust"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-left font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          FinTech
+        </button>
+        <button
+          type="button"
+          data-tm-brand="editorial-mono"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-left font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Editorial
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <span class="hud-label block text-ink-dark-muted">Polarity</span>
+      <div class="mt-2 grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          data-tm-polarity="dark"
+          aria-pressed="true"
+          class="rounded-lg border border-brand bg-brand px-3 py-1.5 font-mono text-xs text-white transition-colors"
+        >
+          Dark
+        </button>
+        <button
+          type="button"
+          data-tm-polarity="light"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Light
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <span class="hud-label block text-ink-dark-muted">Radius Scale</span>
+      <div class="mt-2 grid grid-cols-3 gap-1.5">
+        <button
+          type="button"
+          data-tm-radius="sharp"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Sharp
+        </button>
+        <button
+          type="button"
+          data-tm-radius="balanced"
+          aria-pressed="true"
+          class="rounded-lg border border-brand bg-brand px-2 py-1.5 font-mono text-xs text-white transition-colors"
+        >
+          Balanced
+        </button>
+        <button
+          type="button"
+          data-tm-radius="pill"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Pill
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <span class="hud-label block text-ink-dark-muted">Density</span>
+      <div class="mt-2 grid grid-cols-3 gap-1.5">
+        <button
+          type="button"
+          data-tm-density="compact"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Compact
+        </button>
+        <button
+          type="button"
+          data-tm-density="default"
+          aria-pressed="true"
+          class="rounded-lg border border-brand bg-brand px-2 py-1.5 font-mono text-xs text-white transition-colors"
+        >
+          Default
+        </button>
+        <button
+          type="button"
+          data-tm-density="spacious"
+          aria-pressed="false"
+          class="rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+        >
+          Spacious
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Matrix Stage & Token Readout -->
+  <div class="mt-8 grid gap-8 lg:grid-cols-12">
+    <div
+      data-tm-stage
+      style="--tm-bg:#09090b;--tm-surface:#141418;--tm-fg:#fafafa;--tm-muted:#a1a1aa;--tm-accent:#cb252f;--tm-on-accent:#ffffff;--tm-border:#27272a;--tm-radius:12px;--tm-btn-radius:8px;--tm-pad:20px;--tm-gap:16px;background-color:var(--tm-bg);color:var(--tm-fg);border-color:var(--tm-border);padding:var(--tm-pad);gap:var(--tm-gap);"
+      class="flex flex-col justify-between rounded-2xl border transition-all duration-200 lg:col-span-7"
+    >
+      <!-- Simulated Header Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            style="background-color:var(--tm-accent);color:var(--tm-on-accent);border-radius:var(--tm-btn-radius);"
+            class="inline-flex h-7 w-7 items-center justify-center font-mono text-xs font-bold transition-all duration-200"
+          >
+            DS
+          </span>
+          <div>
+            <p data-tm-brand-label class="font-display text-sm font-bold">
+              Critical Hit UI Kit
+            </p>
+            <p style="color:var(--tm-muted);" class="font-mono text-[11px]">
+              v4.2 · Tokenized Component Preview
+            </p>
+          </div>
+        </div>
+
+        <span
+          style="background-color:var(--tm-surface);border-color:var(--tm-border);color:var(--tm-fg);border-radius:var(--tm-btn-radius);"
+          class="border px-2.5 py-1 font-mono text-[11px] transition-all duration-200"
+        >
+          WCAG AA Ready
+        </span>
+      </div>
+
+      <!-- Simulated Card Matrix -->
+      <div
+        style="background-color:var(--tm-surface);border-color:var(--tm-border);border-radius:var(--tm-radius);padding:var(--tm-pad);gap:var(--tm-gap);"
+        class="flex flex-col border transition-all duration-200"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span
+              style="color:var(--tm-accent);"
+              class="font-mono text-[11px] font-semibold tracking-wider uppercase"
+            >
+              FEATURED COMPONENT
+            </span>
+            <h3 class="mt-1 font-display text-lg font-bold">
+              Checkout Variant Controller
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Simulate active state"
+            data-tm-switch
+            style="background-color:var(--tm-accent);"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors"
+          >
+            <span
+              data-tm-switch-thumb
+              style="background-color:var(--tm-on-accent);"
+              class="h-5 w-5 translate-x-5 rounded-full transition-transform"
+            ></span>
+          </button>
+        </div>
+
+        <p style="color:var(--tm-muted);" class="text-sm leading-relaxed">
+          All spacing, corner geometry, and ink contrast derive strictly from
+          semantic tokens, ensuring zero hardcoded hex overrides across brands.
+        </p>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <label class="sr-only" for="tm-sample-input">Brand email token</label>
+          <input
+            id="tm-sample-input"
+            type="text"
+            value="tokens@brand-system.dev"
+            readonly
+            style="background-color:var(--tm-bg);border-color:var(--tm-border);color:var(--tm-fg);border-radius:var(--tm-btn-radius);"
+            class="w-full border px-3 py-2 font-mono text-xs transition-all duration-200 sm:flex-1"
+          />
+          <div class="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              data-tm-primary-action
+              style="background-color:var(--tm-accent);color:var(--tm-on-accent);border-radius:var(--tm-btn-radius);"
+              class="px-4 py-2 font-mono text-xs font-semibold transition-all duration-200 hover:opacity-90"
+            >
+              Deploy Theme
+            </button>
+            <button
+              type="button"
+              style="border-color:var(--tm-border);color:var(--tm-fg);border-radius:var(--tm-btn-radius);"
+              class="border px-3 py-2 font-mono text-xs transition-all duration-200 hover:opacity-80"
+            >
+              Docs
+            </button>
+          </div>
+        </div>
+
+        <p
+          data-tm-action-status
+          style="color:var(--tm-muted);"
+          class="font-mono text-[11px]"
+        >
+          State: Active · Semantic tokens synced
+        </p>
+      </div>
+    </div>
+
+    <!-- WCAG Readout & CSS Variables -->
+    <div class="flex flex-col justify-between gap-4 lg:col-span-5">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+          <p class="hud-label text-ink-dark-muted">Ink / Surface</p>
+          <p
+            data-tm-contrast-ink
+            class="mt-1.5 font-display text-xl font-bold text-white"
+          >
+            17.8:1 · AAA
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+          <p class="hud-label text-ink-dark-muted">Accent / On-Accent</p>
+          <p
+            data-tm-contrast-accent
+            class="mt-1.5 font-display text-xl font-bold text-white"
+          >
+            5.1:1 · AA
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="hud-label text-ink-dark-muted">ACTIVE CSS TOKENS</span>
+          <button
+            type="button"
+            data-tm-copy-css
+            class="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white transition-colors hover:border-white/30"
+          >
+            Copy CSS
+          </button>
+        </div>
+        <pre
+          data-tm-css-readout
+          class="overflow-x-auto font-mono text-xs leading-relaxed text-zinc-300">
+        </pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const BRANDS = {
+    'critical-hit': {
+      title: 'Critical Hit UI Kit',
+      light: {
+        bg: '#f4f4f5',
+        surface: '#ffffff',
+        fg: '#111113',
+        muted: '#52525b',
+        accent: '#cb252f',
+        onAccent: '#ffffff',
+        border: '#e4e4e7',
+      },
+      dark: {
+        bg: '#09090b',
+        surface: '#141418',
+        fg: '#fafafa',
+        muted: '#a1a1aa',
+        accent: '#cb252f',
+        onAccent: '#ffffff',
+        border: '#27272a',
+      },
+    },
+    'alpine-outdoor': {
+      title: 'Alpine Technical Kit',
+      light: {
+        bg: '#eff5f3',
+        surface: '#ffffff',
+        fg: '#0c1917',
+        muted: '#4b635e',
+        accent: '#0f766e',
+        onAccent: '#ffffff',
+        border: '#cfe0dc',
+      },
+      dark: {
+        bg: '#081210',
+        surface: '#10201d',
+        fg: '#ecfdf5',
+        muted: '#94b3ac',
+        accent: '#14b8a6',
+        onAccent: '#042f2e',
+        border: '#1e3833',
+      },
+    },
+    'fintech-trust': {
+      title: 'FinTech Ledger System',
+      light: {
+        bg: '#f1f5fb',
+        surface: '#ffffff',
+        fg: '#0f172a',
+        muted: '#475569',
+        accent: '#1d4ed8',
+        onAccent: '#ffffff',
+        border: '#d6e0f0',
+      },
+      dark: {
+        bg: '#090d1a',
+        surface: '#11182c',
+        fg: '#f8fafc',
+        muted: '#94a3b8',
+        accent: '#60a5fa',
+        onAccent: '#090d1a',
+        border: '#1e293b',
+      },
+    },
+    'editorial-mono': {
+      title: 'Editorial Mono Kit',
+      light: {
+        bg: '#fafaf9',
+        surface: '#ffffff',
+        fg: '#18181b',
+        muted: '#57534e',
+        accent: '#18181b',
+        onAccent: '#fafaf9',
+        border: '#e7e5e4',
+      },
+      dark: {
+        bg: '#0c0a09',
+        surface: '#1c1917',
+        fg: '#fafaf9',
+        muted: '#a8a29e',
+        accent: '#f5f5f4',
+        onAccent: '#0c0a09',
+        border: '#292524',
+      },
+    },
+  } as const
+
+  const RADII = {
+    sharp: { card: '2px', btn: '2px' },
+    balanced: { card: '12px', btn: '8px' },
+    pill: { card: '22px', btn: '9999px' },
+  } as const
+
+  const DENSITIES = {
+    compact: { pad: '14px', gap: '10px' },
+    default: { pad: '20px', gap: '16px' },
+    spacious: { pad: '28px', gap: '22px' },
+  } as const
+
+  function hexLuminance(hex: string): number {
+    const clean = hex.replace('#', '')
+    const num = Number.parseInt(clean, 16)
+    const channels = [(num >> 16) & 255, (num >> 8) & 255, num & 255].map(
+      (c) => {
+        const s = c / 255
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+      },
+    )
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+  }
+
+  function wcagRatio(hex1: string, hex2: string): number {
+    const l1 = hexLuminance(hex1)
+    const l2 = hexLuminance(hex2)
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+  }
+
+  function wcagBadge(ratio: number): string {
+    const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'AA Large'
+    return `${ratio.toFixed(1)}:1 · ${grade}`
+  }
+
+  const initTokenMatrix = () => {
+    const section = document.getElementById('token-matrix')
+    if (!section || section.dataset.tmBound === 'true') return
+    section.dataset.tmBound = 'true'
+
+    const stage = section.querySelector<HTMLElement>('[data-tm-stage]')
+    const brandLabel = section.querySelector<HTMLElement>(
+      '[data-tm-brand-label]',
+    )
+    const inkReadout = section.querySelector<HTMLElement>(
+      '[data-tm-contrast-ink]',
+    )
+    const accentReadout = section.querySelector<HTMLElement>(
+      '[data-tm-contrast-accent]',
+    )
+    const cssReadout = section.querySelector<HTMLElement>(
+      '[data-tm-css-readout]',
+    )
+    const copyBtn =
+      section.querySelector<HTMLButtonElement>('[data-tm-copy-css]')
+    const switchBtn =
+      section.querySelector<HTMLButtonElement>('[data-tm-switch]')
+    const switchThumb = section.querySelector<HTMLElement>(
+      '[data-tm-switch-thumb]',
+    )
+    const primaryAction = section.querySelector<HTMLButtonElement>(
+      '[data-tm-primary-action]',
+    )
+    const actionStatus = section.querySelector<HTMLElement>(
+      '[data-tm-action-status]',
+    )
+
+    if (!stage || !cssReadout) return
+
+    let currentBrand: keyof typeof BRANDS = 'critical-hit'
+    let currentPolarity: 'dark' | 'light' = 'dark'
+    let currentRadius: keyof typeof RADII = 'balanced'
+    let currentDensity: keyof typeof DENSITIES = 'default'
+    let activeToggle = true
+
+    const setGroupActive = (attr: string, value: string) => {
+      section
+        .querySelectorAll<HTMLButtonElement>(`[${attr}]`)
+        .forEach((btn) => {
+          const active = btn.getAttribute(attr) === value
+          btn.setAttribute('aria-pressed', String(active))
+          btn.classList.toggle('bg-brand', active)
+          btn.classList.toggle('text-white', active)
+          btn.classList.toggle('border-brand', active)
+          btn.classList.toggle('bg-white/5', !active)
+          btn.classList.toggle('text-ink-dark-muted', !active)
+          btn.classList.toggle('border-white/10', !active)
+        })
+    }
+
+    const sync = () => {
+      const brandObj = BRANDS[currentBrand]
+      const palette = brandObj[currentPolarity]
+      const radius = RADII[currentRadius]
+      const density = DENSITIES[currentDensity]
+
+      stage.style.setProperty('--tm-bg', palette.bg)
+      stage.style.setProperty('--tm-surface', palette.surface)
+      stage.style.setProperty('--tm-fg', palette.fg)
+      stage.style.setProperty('--tm-muted', palette.muted)
+      stage.style.setProperty('--tm-accent', palette.accent)
+      stage.style.setProperty('--tm-on-accent', palette.onAccent)
+      stage.style.setProperty('--tm-border', palette.border)
+      stage.style.setProperty('--tm-radius', radius.card)
+      stage.style.setProperty('--tm-btn-radius', radius.btn)
+      stage.style.setProperty('--tm-pad', density.pad)
+      stage.style.setProperty('--tm-gap', density.gap)
+
+      if (brandLabel) {
+        brandLabel.textContent = brandObj.title
+      }
+      if (inkReadout) {
+        inkReadout.textContent = wcagBadge(
+          wcagRatio(palette.fg, palette.surface),
+        )
+      }
+      if (accentReadout) {
+        accentReadout.textContent = wcagBadge(
+          wcagRatio(palette.accent, palette.onAccent),
+        )
+      }
+
+      cssReadout.textContent = [
+        ':root {',
+        `  --color-bg: ${palette.bg};`,
+        `  --color-surface: ${palette.surface};`,
+        `  --color-ink: ${palette.fg};`,
+        `  --color-accent: ${palette.accent};`,
+        `  --color-on-accent: ${palette.onAccent};`,
+        `  --radius-card: ${radius.card};`,
+        `  --radius-control: ${radius.btn};`,
+        `  --space-panel: ${density.pad};`,
+        '}',
+      ].join('\n')
+    }
+
+    section
+      .querySelectorAll<HTMLButtonElement>('[data-tm-brand]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.tmBrand as keyof typeof BRANDS | undefined
+          if (!val || !BRANDS[val]) return
+          currentBrand = val
+          setGroupActive('data-tm-brand', val)
+          sync()
+        })
+      })
+
+    section
+      .querySelectorAll<HTMLButtonElement>('[data-tm-polarity]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.tmPolarity as 'dark' | 'light' | undefined
+          if (!val) return
+          currentPolarity = val
+          setGroupActive('data-tm-polarity', val)
+          sync()
+        })
+      })
+
+    section
+      .querySelectorAll<HTMLButtonElement>('[data-tm-radius]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.tmRadius as keyof typeof RADII | undefined
+          if (!val || !RADII[val]) return
+          currentRadius = val
+          setGroupActive('data-tm-radius', val)
+          sync()
+        })
+      })
+
+    section
+      .querySelectorAll<HTMLButtonElement>('[data-tm-density]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.tmDensity as
+            keyof typeof DENSITIES | undefined
+          if (!val || !DENSITIES[val]) return
+          currentDensity = val
+          setGroupActive('data-tm-density', val)
+          sync()
+        })
+      })
+
+    if (switchBtn && switchThumb) {
+      switchBtn.addEventListener('click', () => {
+        activeToggle = !activeToggle
+        switchBtn.setAttribute('aria-checked', String(activeToggle))
+        switchThumb.classList.toggle('translate-x-5', activeToggle)
+        switchThumb.classList.toggle('translate-x-0', !activeToggle)
+        switchBtn.style.backgroundColor = activeToggle
+          ? 'var(--tm-accent)'
+          : 'var(--tm-border)'
+        if (actionStatus) {
+          actionStatus.textContent = activeToggle
+            ? 'State: Active · Semantic tokens synced'
+            : 'State: Paused · Preview override muted'
+        }
+      })
+    }
+
+    if (primaryAction) {
+      primaryAction.addEventListener('click', () => {
+        if (actionStatus) {
+          actionStatus.textContent = `Dispatched "${BRANDS[currentBrand].title}" (${currentPolarity}, ${currentRadius}, ${currentDensity})`
+        }
+      })
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const text = cssReadout.textContent || ''
+        if (!navigator.clipboard) return
+        void navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = 'Copied!'
+          window.setTimeout(() => {
+            copyBtn.textContent = 'Copy CSS'
+          }, 1600)
+        })
+      })
+    }
+
+    sync()
+  }
+
+  initTokenMatrix()
+  if (document.documentElement.dataset.labTokenGlobalBound !== 'true') {
+    document.documentElement.dataset.labTokenGlobalBound = 'true'
+    document.addEventListener('astro:page-load', initTokenMatrix)
+  }
+</script>

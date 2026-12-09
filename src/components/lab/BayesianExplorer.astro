@@ -1,0 +1,621 @@
+---
+
+---
+
+<section
+  id="bayesian-cro"
+  aria-labelledby="bayesian-cro-heading"
+  class="scroll-mt-24 rounded-3xl border border-white/10 bg-obsidian-elevated p-6 sm:p-8 lg:p-10"
+>
+  <div
+    class="flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between"
+  >
+    <div>
+      <p class="hud-label text-brand">EXPERIMENT 02 // PRODUCT &amp; CRO UX</p>
+      <h2
+        id="bayesian-cro-heading"
+        class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl"
+      >
+        Bayesian CRO Posterior Explorer
+      </h2>
+      <p
+        class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-dark-muted sm:text-base"
+      >
+        Merchant-friendly Beta posterior probability simulator inspired by my
+        CRO reporting work at Shoplift. Adjust storefront traffic and conversion
+        rates to inspect uncertainty before shipping a winner.
+      </p>
+    </div>
+    <span
+      class="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-ink-dark-muted"
+    >
+      Beta(α, β) · Pure SVG
+    </span>
+  </div>
+
+  <!-- Scenario Presets & Decision Badge -->
+  <div
+    class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hud-label mr-1 text-ink-dark-muted">Scenarios:</span>
+      <button
+        type="button"
+        data-bayes-preset="winner"
+        aria-pressed="true"
+        class="rounded-full border border-brand bg-brand px-3.5 py-1 font-mono text-xs text-white transition-colors"
+      >
+        Clear Winner
+      </button>
+      <button
+        type="button"
+        data-bayes-preset="noise"
+        aria-pressed="false"
+        class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+      >
+        Underpowered / Noise
+      </button>
+      <button
+        type="button"
+        data-bayes-preset="negative"
+        aria-pressed="false"
+        class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 font-mono text-xs text-ink-dark-muted transition-colors hover:border-white/25 hover:text-white"
+      >
+        Negative Lift
+      </button>
+    </div>
+
+    <div
+      data-bayes-decision
+      class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-1.5 font-mono text-xs font-medium text-emerald-300"
+    >
+      <span class="h-2 w-2 rounded-full bg-current" aria-hidden="true"></span>
+      <span data-bayes-decision-text>Ship Variant B</span>
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-12">
+    <!-- Controls -->
+    <div class="space-y-6 lg:col-span-5">
+      <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-base font-bold text-white">
+            Control (A)
+          </span>
+          <span class="h-2.5 w-2.5 rounded-full bg-zinc-400" aria-hidden="true"
+          ></span>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div>
+            <div class="flex justify-between font-mono text-xs">
+              <label for="bayes-vis-a" class="text-ink-dark-muted"
+                >Visitors</label
+              >
+              <span data-bayes-vis-a-val class="text-white">4,200</span>
+            </div>
+            <input
+              id="bayes-vis-a"
+              type="range"
+              min="500"
+              max="15000"
+              step="100"
+              value="4200"
+              data-bayes-vis-a
+              class="mt-1.5 h-1.5 w-full cursor-pointer accent-zinc-400"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between font-mono text-xs">
+              <label for="bayes-cvr-a" class="text-ink-dark-muted">
+                Conversion Rate
+              </label>
+              <span data-bayes-cvr-a-val class="text-white">3.1%</span>
+            </div>
+            <input
+              id="bayes-cvr-a"
+              type="range"
+              min="1.0"
+              max="10.0"
+              step="0.1"
+              value="3.1"
+              data-bayes-cvr-a
+              class="mt-1.5 h-1.5 w-full cursor-pointer accent-zinc-400"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-brand/30 bg-obsidian p-5">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-base font-bold text-white">
+            Variant B
+          </span>
+          <span
+            class="h-2.5 w-2.5 rounded-full bg-brand-bright"
+            aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div>
+            <div class="flex justify-between font-mono text-xs">
+              <label for="bayes-vis-b" class="text-ink-dark-muted"
+                >Visitors</label
+              >
+              <span data-bayes-vis-b-val class="text-white">4,250</span>
+            </div>
+            <input
+              id="bayes-vis-b"
+              type="range"
+              min="500"
+              max="15000"
+              step="100"
+              value="4250"
+              data-bayes-vis-b
+              class="mt-1.5 h-1.5 w-full cursor-pointer accent-brand"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between font-mono text-xs">
+              <label for="bayes-cvr-b" class="text-ink-dark-muted">
+                Conversion Rate
+              </label>
+              <span data-bayes-cvr-b-val class="text-white">3.9%</span>
+            </div>
+            <input
+              id="bayes-cvr-b"
+              type="range"
+              min="1.0"
+              max="10.0"
+              step="0.1"
+              value="3.9"
+              data-bayes-cvr-b
+              class="mt-1.5 h-1.5 w-full cursor-pointer accent-brand"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posterior Chart & Metrics -->
+    <div class="flex flex-col justify-between gap-6 lg:col-span-7">
+      <div class="rounded-2xl border border-white/10 bg-obsidian p-4 sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="hud-label text-ink-dark-muted">
+            POSTERIOR CONVERSION DENSITY
+          </span>
+          <div class="flex items-center gap-4 font-mono text-xs">
+            <span class="inline-flex items-center gap-1.5 text-zinc-300">
+              <span class="h-2 w-2 rounded-full bg-zinc-400"></span>Control A
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-white">
+              <span class="h-2 w-2 rounded-full bg-brand-bright"></span>Variant
+              B
+            </span>
+          </div>
+        </div>
+
+        <svg
+          data-bayes-svg
+          viewBox="0 0 680 260"
+          role="img"
+          aria-label="Bayesian Beta posterior density comparison between Control A and Variant B"
+          class="h-auto w-full overflow-visible"
+        >
+          <g data-bayes-grid stroke="rgba(255,255,255,0.08)" stroke-width="1"
+          ></g>
+          <path data-bayes-area-a fill="rgba(161,161,170,0.18)"></path>
+          <path
+            data-bayes-line-a
+            fill="none"
+            stroke="#a1a1aa"
+            stroke-width="2.2"></path>
+          <path data-bayes-area-b fill="rgba(239,62,74,0.24)"></path>
+          <path
+            data-bayes-line-b
+            fill="none"
+            stroke="#ef3e4a"
+            stroke-width="2.6"></path>
+          <line
+            data-bayes-mean-a
+            stroke="#a1a1aa"
+            stroke-dasharray="4 4"
+            stroke-width="1.2"></line>
+          <line
+            data-bayes-mean-b
+            stroke="#ef3e4a"
+            stroke-dasharray="4 4"
+            stroke-width="1.2"></line>
+          <g
+            data-bayes-axis
+            fill="#a1a1aa"
+            font-family="JetBrains Mono, monospace"
+            font-size="11"></g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+          <p class="hud-label text-ink-dark-muted">P(B beats A)</p>
+          <p
+            data-bayes-prob
+            class="mt-1.5 font-display text-2xl font-bold text-white"
+          >
+            --%
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+          <p class="hud-label text-ink-dark-muted">Expected Lift</p>
+          <p
+            data-bayes-lift
+            class="mt-1.5 font-display text-2xl font-bold text-white"
+          >
+            --%
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-obsidian p-4">
+          <p class="hud-label text-ink-dark-muted">95% Credible Interval</p>
+          <p
+            data-bayes-ci
+            class="mt-2 font-mono text-sm font-medium text-white"
+          >
+            [--%, --%]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const LANCZOS = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+    771.32342877765313, -176.61502916214059, 12.507343278686905,
+    -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7,
+  ]
+
+  function logGamma(z: number): number {
+    if (z < 0.5) {
+      return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z)
+    }
+    const zz = z - 1
+    let x = LANCZOS[0]
+    for (let i = 1; i < LANCZOS.length; i++) {
+      x += LANCZOS[i] / (zz + i)
+    }
+    const t = zz + 7.5
+    return (
+      0.5 * Math.log(2 * Math.PI) + (zz + 0.5) * Math.log(t) - t + Math.log(x)
+    )
+  }
+
+  function betaPdf(
+    x: number,
+    alpha: number,
+    beta: number,
+    logB: number,
+  ): number {
+    if (x <= 0 || x >= 1) return 0
+    return Math.exp(
+      (alpha - 1) * Math.log(x) + (beta - 1) * Math.log(1 - x) - logB,
+    )
+  }
+
+  const PRESETS = {
+    winner: { visA: 4200, cvrA: 3.1, visB: 4250, cvrB: 3.9 },
+    noise: { visA: 650, cvrA: 3.2, visB: 640, cvrB: 3.6 },
+    negative: { visA: 3800, cvrA: 4.1, visB: 3750, cvrB: 3.3 },
+  } as const
+
+  const initBayesianExplorer = () => {
+    const section = document.getElementById('bayesian-cro')
+    if (!section || section.dataset.bayesBound === 'true') return
+    section.dataset.bayesBound = 'true'
+
+    const visAEl = section.querySelector<HTMLInputElement>('[data-bayes-vis-a]')
+    const cvrAEl = section.querySelector<HTMLInputElement>('[data-bayes-cvr-a]')
+    const visBEl = section.querySelector<HTMLInputElement>('[data-bayes-vis-b]')
+    const cvrBEl = section.querySelector<HTMLInputElement>('[data-bayes-cvr-b]')
+
+    const visAVal = section.querySelector<HTMLElement>('[data-bayes-vis-a-val]')
+    const cvrAVal = section.querySelector<HTMLElement>('[data-bayes-cvr-a-val]')
+    const visBVal = section.querySelector<HTMLElement>('[data-bayes-vis-b-val]')
+    const cvrBVal = section.querySelector<HTMLElement>('[data-bayes-cvr-b-val]')
+
+    const probEl = section.querySelector<HTMLElement>('[data-bayes-prob]')
+    const liftEl = section.querySelector<HTMLElement>('[data-bayes-lift]')
+    const ciEl = section.querySelector<HTMLElement>('[data-bayes-ci]')
+    const decisionWrap = section.querySelector<HTMLElement>(
+      '[data-bayes-decision]',
+    )
+    const decisionText = section.querySelector<HTMLElement>(
+      '[data-bayes-decision-text]',
+    )
+
+    const gridGroup = section.querySelector<SVGGElement>('[data-bayes-grid]')
+    const axisGroup = section.querySelector<SVGGElement>('[data-bayes-axis]')
+    const areaA = section.querySelector<SVGPathElement>('[data-bayes-area-a]')
+    const lineA = section.querySelector<SVGPathElement>('[data-bayes-line-a]')
+    const areaB = section.querySelector<SVGPathElement>('[data-bayes-area-b]')
+    const lineB = section.querySelector<SVGPathElement>('[data-bayes-line-b]')
+    const meanLineA = section.querySelector<SVGLineElement>(
+      '[data-bayes-mean-a]',
+    )
+    const meanLineB = section.querySelector<SVGLineElement>(
+      '[data-bayes-mean-b]',
+    )
+    const presetButtons = section.querySelectorAll<HTMLButtonElement>(
+      '[data-bayes-preset]',
+    )
+
+    if (
+      !visAEl ||
+      !cvrAEl ||
+      !visBEl ||
+      !cvrBEl ||
+      !areaA ||
+      !lineA ||
+      !areaB ||
+      !lineB ||
+      !gridGroup ||
+      !axisGroup ||
+      !meanLineA ||
+      !meanLineB
+    ) {
+      return
+    }
+
+    const W = 680
+    const H = 260
+    const padL = 16
+    const padR = 16
+    const padT = 16
+    const padB = 30
+    const plotW = W - padL - padR
+    const plotH = H - padT - padB
+
+    const setPresetActive = (key: string | null) => {
+      presetButtons.forEach((btn) => {
+        const active = btn.dataset.bayesPreset === key
+        btn.setAttribute('aria-pressed', String(active))
+        btn.classList.toggle('bg-brand', active)
+        btn.classList.toggle('text-white', active)
+        btn.classList.toggle('border-brand', active)
+        btn.classList.toggle('bg-white/5', !active)
+        btn.classList.toggle('text-ink-dark-muted', !active)
+        btn.classList.toggle('border-white/10', !active)
+      })
+    }
+
+    const render = () => {
+      const visA = Number.parseInt(visAEl.value, 10)
+      const cvrA = Number.parseFloat(cvrAEl.value)
+      const visB = Number.parseInt(visBEl.value, 10)
+      const cvrB = Number.parseFloat(cvrBEl.value)
+
+      if (visAVal) visAVal.textContent = visA.toLocaleString()
+      if (cvrAVal) cvrAVal.textContent = `${cvrA.toFixed(1)}%`
+      if (visBVal) visBVal.textContent = visB.toLocaleString()
+      if (cvrBVal) cvrBVal.textContent = `${cvrB.toFixed(1)}%`
+
+      const convA = Math.round((visA * cvrA) / 100)
+      const convB = Math.round((visB * cvrB) / 100)
+
+      // Weak Beta(1,1) uniform prior
+      const aA = convA + 1
+      const bA = Math.max(visA - convA, 0) + 1
+      const aB = convB + 1
+      const bB = Math.max(visB - convB, 0) + 1
+
+      const meanA = aA / (aA + bA)
+      const meanB = aB / (aB + bB)
+      const sdA = Math.sqrt((aA * bA) / ((aA + bA) ** 2 * (aA + bA + 1)))
+      const sdB = Math.sqrt((aB * bB) / ((aB + bB) ** 2 * (aB + bB + 1)))
+
+      const minP = Math.max(
+        0.001,
+        Math.min(meanA - 4.2 * sdA, meanB - 4.2 * sdB),
+      )
+      const maxP = Math.min(
+        0.999,
+        Math.max(meanA + 4.2 * sdA, meanB + 4.2 * sdB),
+      )
+
+      const logBA = logGamma(aA) + logGamma(bA) - logGamma(aA + bA)
+      const logBB = logGamma(aB) + logGamma(bB) - logGamma(aB + bB)
+
+      const steps = 220
+      const dx = (maxP - minP) / steps
+      const xs: number[] = []
+      const pdfA: number[] = []
+      const pdfB: number[] = []
+      const cdfA: number[] = []
+      const cdfB: number[] = []
+
+      let sumA = 0
+      let sumB = 0
+      let maxDensity = 0.0001
+
+      for (let i = 0; i <= steps; i++) {
+        const x = minP + i * dx
+        const fa = betaPdf(x, aA, bA, logBA)
+        const fb = betaPdf(x, aB, bB, logBB)
+        xs.push(x)
+        pdfA.push(fa)
+        pdfB.push(fb)
+        if (i > 0) {
+          sumA += 0.5 * (pdfA[i - 1] + fa) * dx
+          sumB += 0.5 * (pdfB[i - 1] + fb) * dx
+        }
+        cdfA.push(sumA)
+        cdfB.push(sumB)
+        if (fa > maxDensity) maxDensity = fa
+        if (fb > maxDensity) maxDensity = fb
+      }
+
+      const normA = sumA > 0 ? sumA : 1
+      const normB = sumB > 0 ? sumB : 1
+
+      // Exact deterministic P(B > A) = integral fB(x) * FA(x) dx
+      let probBBeatsA = 0
+      for (let i = 0; i < steps; i++) {
+        const midpointFA = (0.5 * (cdfA[i] + cdfA[i + 1])) / normA
+        const midpointFB = (0.5 * (pdfB[i] + pdfB[i + 1])) / normB
+        probBBeatsA += midpointFB * midpointFA * dx
+      }
+      probBBeatsA = Math.min(Math.max(probBBeatsA, 0), 1)
+
+      // Deterministic quantile pairing (60 x 60) for 95% credible interval of relative lift
+      const qCount = 60
+      const sampleQuantiles = (cdf: number[], norm: number) => {
+        const out: number[] = []
+        let cursor = 0
+        for (let k = 0; k < qCount; k++) {
+          const target = (k + 0.5) / qCount
+          while (cursor < steps && cdf[cursor] / norm < target) {
+            cursor++
+          }
+          out.push(xs[cursor])
+        }
+        return out
+      }
+      const qA = sampleQuantiles(cdfA, normA)
+      const qB = sampleQuantiles(cdfB, normB)
+      const lifts = new Float64Array(qCount * qCount)
+      let idx = 0
+      for (let i = 0; i < qCount; i++) {
+        const pa = qA[i]
+        for (let j = 0; j < qCount; j++) {
+          lifts[idx++] = ((qB[j] - pa) / pa) * 100
+        }
+      }
+      lifts.sort()
+      const ciLow = lifts[Math.floor(lifts.length * 0.025)]
+      const ciHigh = lifts[Math.floor(lifts.length * 0.975)]
+      const expectedLift = ((meanB - meanA) / meanA) * 100
+
+      // SVG Geometry
+      const toX = (p: number) => padL + ((p - minP) / (maxP - minP)) * plotW
+      const toY = (d: number) =>
+        padT + plotH - (d / (maxDensity * 1.12)) * plotH
+      const baseY = padT + plotH
+
+      const buildPaths = (density: number[]) => {
+        let line = ''
+        for (let i = 0; i <= steps; i++) {
+          const cmd = i === 0 ? 'M' : 'L'
+          line += `${cmd}${toX(xs[i]).toFixed(1)},${toY(density[i]).toFixed(1)} `
+        }
+        const area = `${line} L${toX(xs[steps]).toFixed(1)},${baseY.toFixed(1)} L${toX(xs[0]).toFixed(1)},${baseY.toFixed(1)} Z`
+        return { line, area }
+      }
+
+      const pathA = buildPaths(pdfA)
+      const pathB = buildPaths(pdfB)
+      lineA.setAttribute('d', pathA.line)
+      areaA.setAttribute('d', pathA.area)
+      lineB.setAttribute('d', pathB.line)
+      areaB.setAttribute('d', pathB.area)
+
+      const xMeanA = toX(meanA)
+      const xMeanB = toX(meanB)
+      meanLineA.setAttribute('x1', xMeanA.toFixed(1))
+      meanLineA.setAttribute('x2', xMeanA.toFixed(1))
+      meanLineA.setAttribute('y1', String(padT))
+      meanLineA.setAttribute('y2', String(baseY))
+
+      meanLineB.setAttribute('x1', xMeanB.toFixed(1))
+      meanLineB.setAttribute('x2', xMeanB.toFixed(1))
+      meanLineB.setAttribute('y1', String(padT))
+      meanLineB.setAttribute('y2', String(baseY))
+
+      // Grid & Axis Ticks
+      let gridHtml = `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" />`
+      for (let g = 1; g <= 3; g++) {
+        const gy = padT + (plotH * g) / 4
+        gridHtml += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" />`
+      }
+      gridGroup.innerHTML = gridHtml
+
+      let axisHtml = ''
+      const ticks = 5
+      for (let t = 0; t <= ticks; t++) {
+        const p = minP + ((maxP - minP) * t) / ticks
+        const tx = toX(p)
+        const anchor = t === 0 ? 'start' : t === ticks ? 'end' : 'middle'
+        axisHtml += `<text x="${tx.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}">${(p * 100).toFixed(1)}%</text>`
+      }
+      axisGroup.innerHTML = axisHtml
+
+      if (probEl) {
+        probEl.textContent = `${(probBBeatsA * 100).toFixed(1)}%`
+      }
+      if (liftEl) {
+        const sign = expectedLift >= 0 ? '+' : ''
+        liftEl.textContent = `${sign}${expectedLift.toFixed(1)}%`
+      }
+      if (ciEl) {
+        const fmt = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`
+        ciEl.textContent = `[${fmt(ciLow)}, ${fmt(ciHigh)}]`
+      }
+
+      if (decisionWrap && decisionText) {
+        decisionWrap.className =
+          'inline-flex w-fit items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-medium'
+        if (probBBeatsA >= 0.95) {
+          decisionWrap.classList.add(
+            'border-emerald-400/30',
+            'bg-emerald-500/15',
+            'text-emerald-300',
+          )
+          decisionText.textContent = 'Ship Variant B (≥95% confidence)'
+        } else if (probBBeatsA <= 0.05) {
+          decisionWrap.classList.add(
+            'border-rose-400/30',
+            'bg-rose-500/15',
+            'text-rose-300',
+          )
+          decisionText.textContent = 'Keep Control A (Variant underperforms)'
+        } else {
+          decisionWrap.classList.add(
+            'border-amber-400/30',
+            'bg-amber-500/15',
+            'text-amber-300',
+          )
+          decisionText.textContent = 'Continue Testing (Inconclusive overlap)'
+        }
+      }
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.bayesPreset as keyof typeof PRESETS | undefined
+        if (!key || !PRESETS[key]) return
+        const preset = PRESETS[key]
+        visAEl.value = String(preset.visA)
+        cvrAEl.value = String(preset.cvrA)
+        visBEl.value = String(preset.visB)
+        cvrBEl.value = String(preset.cvrB)
+        setPresetActive(key)
+        render()
+      })
+    })
+
+    ;[visAEl, cvrAEl, visBEl, cvrBEl].forEach((input) => {
+      input.addEventListener('input', () => {
+        setPresetActive(null)
+        render()
+      })
+    })
+
+    render()
+  }
+
+  initBayesianExplorer()
+  if (document.documentElement.dataset.labBayesGlobalBound !== 'true') {
+    document.documentElement.dataset.labBayesGlobalBound = 'true'
+    document.addEventListener('astro:page-load', initBayesianExplorer)
+  }
+</script>
