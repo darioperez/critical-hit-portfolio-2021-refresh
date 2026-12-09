@@ -26,12 +26,17 @@ export function registerWebGLScene(
       activeCleanup()
       activeCleanup = null
     }
+    const container = document.querySelector<HTMLElement>(
+      `[data-webgl-stage="${stageId}"]`,
+    )
+    if (container) {
+      delete container.dataset.webglMounted
+    }
   }
 
   const mount = () => {
-    teardown()
-
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      teardown()
       return
     }
 
@@ -39,12 +44,19 @@ export function registerWebGLScene(
       `[data-webgl-stage="${stageId}"]`,
     )
     if (!container) {
+      teardown()
       return
     }
 
+    if (container.dataset.webglMounted === 'true' && activeCleanup) {
+      return
+    }
+
+    teardown()
     const maybeCleanup = factory(container)
     if (typeof maybeCleanup === 'function') {
       activeCleanup = maybeCleanup
+      container.dataset.webglMounted = 'true'
     }
   }
 
