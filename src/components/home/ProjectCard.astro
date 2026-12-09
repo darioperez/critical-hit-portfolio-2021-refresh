@@ -11,12 +11,15 @@ const { project, index } = Astro.props
 const isEven = index % 2 === 1
 ---
 
-<article class={`w-full md:w-10/12 ${isEven ? 'md:ml-auto' : 'md:mr-auto'}`}>
+<article
+  data-reveal="card"
+  class={`w-full md:w-10/12 ${isEven ? 'md:ml-auto' : 'md:mr-auto'}`}
+>
   <a
     href={`/projects/${project.id}`}
     class="group block rounded-2xl focus-visible:outline-none"
   >
-    <div data-webgl-card-bounds>
+    <div data-webgl-card-bounds data-card-parallax={isEven ? '1' : '-1'}>
       <div
         data-webgl-card
         class="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 group-hover:border-brand/40 group-hover:shadow-xl"
@@ -31,6 +34,7 @@ const isEven = index % 2 === 1
           loading="lazy"
           decoding="async"
           transition:name={`project-hero-${project.id}`}
+          data-reveal-media
           class="aspect-[16/10] w-full object-cover"
         />
 

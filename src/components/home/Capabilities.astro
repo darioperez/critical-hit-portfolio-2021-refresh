@@ -51,7 +51,7 @@ const capabilities = [
   class="bg-white px-5 py-24 text-ink md:px-8 md:py-32"
 >
   <div class="mx-auto max-w-6xl">
-    <div class="mb-16 max-w-2xl">
+    <div data-reveal class="mb-16 max-w-2xl">
       <p class="hud-label mb-3 text-brand">Skills // Capabilities</p>
       <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">
         Buff your product and team.
@@ -60,8 +60,12 @@ const capabilities = [
 
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
-        capabilities.map((cap) => (
-          <article class="flex flex-col rounded-2xl border border-black/10 bg-stone-surface/40 p-6 transition-colors hover:border-black/20">
+        capabilities.map((cap, index) => (
+          <article
+            data-reveal
+            style={`--reveal-delay: ${index * 55}ms`}
+            class="flex flex-col rounded-2xl border border-black/10 bg-stone-surface/40 p-6 transition-colors hover:border-black/20"
+          >
             <div class="flex items-center gap-4">
               <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-brand p-3">
                 <img
