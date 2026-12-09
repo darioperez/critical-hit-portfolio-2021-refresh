@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Hero from '@/components/home/Hero.astro'
+import Disciplines from '@/components/home/Disciplines.astro'
+import Experience from '@/components/home/Experience.astro'
+import CaseStudies from '@/components/home/CaseStudies.astro'
+import Capabilities from '@/components/home/Capabilities.astro'
+import WhyMe from '@/components/home/WhyMe.astro'
+import ContactCta from '@/components/home/ContactCta.astro'
+---
+
+<BaseLayout isHome={true}>
+  <Hero />
+  <Disciplines />
+  <Experience />
+  <CaseStudies />
+  <Capabilities />
+  <WhyMe />
+  <ContactCta />
+</BaseLayout>

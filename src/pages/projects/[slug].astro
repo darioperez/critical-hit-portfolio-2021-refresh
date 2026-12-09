@@ -1,0 +1,64 @@
+---
+import { getImage } from 'astro:assets'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ProjectHeader from '@/components/project/ProjectHeader.astro'
+import ImageLightbox from '@/components/project/ImageLightbox.astro'
+import NextProject from '@/components/project/NextProject.astro'
+import { siteConfig } from '@/data/site'
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order,
+  )
+
+  return projects.map((project, index) => {
+    const nextProject = projects[(index + 1) % projects.length]
+    return {
+      params: { slug: project.id },
+      props: { project, nextProject },
+    }
+  })
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>
+  nextProject: CollectionEntry<'projects'>
+}
+
+const { project, nextProject } = Astro.props
+const { Content } = await render(project)
+const ogHero = await getImage({
+  src: project.data.heroImage,
+  width: 1200,
+  format: 'jpeg',
+  quality: 82,
+})
+---
+
+<BaseLayout
+  title={`${project.data.title} — ${siteConfig.name}`}
+  description={project.data.short}
+  ogImage={ogHero.src}
+>
+  <article class="bg-white text-ink">
+    <ProjectHeader
+      projectId={project.id}
+      title={project.data.title}
+      subtitle={project.data.subtitle}
+      year={project.data.year}
+      role={project.data.role}
+      client={project.data.client}
+      tags={project.data.tags}
+      heroImage={project.data.heroImage}
+      heroBgColor={project.data.heroBgColor}
+    />
+
+    <div class="case-study-prose mx-auto max-w-4xl px-5 py-16 md:px-8 md:py-24">
+      <Content />
+    </div>
+  </article>
+
+  <ImageLightbox />
+  <NextProject project={nextProject} />
+</BaseLayout>

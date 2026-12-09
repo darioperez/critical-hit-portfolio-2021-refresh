@@ -1,0 +1,145 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/red-rose'
+import '@fontsource-variable/jetbrains-mono'
+import '@/styles/global.css'
+import { ClientRouter } from 'astro:transitions'
+import Navbar from '@/components/layout/Navbar.astro'
+import Footer from '@/components/layout/Footer.astro'
+import { siteConfig } from '@/data/site'
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  isHome?: boolean
+  noIndex?: boolean
+}
+
+const {
+  title = siteConfig.seo.defaultTitle,
+  description = siteConfig.seo.defaultDescription,
+  ogImage = siteConfig.seo.ogImage,
+  isHome = false,
+  noIndex = false,
+} = Astro.props
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString()
+const resolvedOgImage = new URL(ogImage, siteConfig.siteUrl).toString()
+
+const personJsonLd = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: siteConfig.name,
+      url: siteConfig.siteUrl,
+      email: `mailto:${siteConfig.email}`,
+      jobTitle: 'Senior Design Engineer & Full-Stack Builder',
+      sameAs: [siteConfig.socials.linkedin, siteConfig.socials.github],
+      knowsAbout: [
+        'Design Systems',
+        'TypeScript',
+        'Vue.js',
+        'React',
+        'Next.js',
+        'SvelteKit',
+        'Astro',
+        'WebGL',
+        'Three.js',
+        'UI/UX Design',
+        'Full-Stack Web Engineering',
+      ],
+    })
+  : null
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#09090B" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={isHome ? 'website' : 'article'} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    {
+      personJsonLd && (
+        <script type="application/ld+json" set:html={personJsonLd} />
+      )
+    }
+
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen bg-obsidian text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <Navbar />
+
+    <main id="main-content" class="pt-16">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const bindCopyEmailButtons = () => {
+        document
+          .querySelectorAll<HTMLButtonElement>('[data-copy-email]')
+          .forEach((button) => {
+            if (button.dataset.copyBound === 'true') return
+            button.dataset.copyBound = 'true'
+
+            const defaultLabel = button.textContent?.trim() || 'Copy email'
+            let resetTimer: number | undefined
+
+            button.addEventListener('click', async () => {
+              const email = button.dataset.copyEmail
+              if (!email) return
+
+              try {
+                await navigator.clipboard.writeText(email)
+                button.textContent = 'Copied!'
+              } catch {
+                button.textContent = email
+              }
+
+              window.clearTimeout(resetTimer)
+              resetTimer = window.setTimeout(() => {
+                button.textContent = defaultLabel
+              }, 2000)
+            })
+          })
+      }
+
+      bindCopyEmailButtons()
+      if (document.documentElement.dataset.copyGlobalBound !== 'true') {
+        document.documentElement.dataset.copyGlobalBound = 'true'
+        document.addEventListener('astro:page-load', bindCopyEmailButtons)
+      }
+    </script>
+  </body>
+</html>

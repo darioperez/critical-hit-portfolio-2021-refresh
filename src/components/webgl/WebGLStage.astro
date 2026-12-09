@@ -1,0 +1,17 @@
+---
+interface Props {
+  id: string
+  class?: string
+}
+
+const { id, class: className = '' } = Astro.props
+---
+
+<!-- Phase 2 WebGL / Three.js mount slot (zero JS overhead in v1) -->
+<div
+  data-webgl-stage={id}
+  aria-hidden="true"
+  class={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+>
+  <slot />
+</div>

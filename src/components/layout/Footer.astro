@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets'
+import portrait from '@/assets/brand/dario-portrait.jpg'
+import { siteConfig } from '@/data/site'
+
+const currentYear = new Date().getFullYear()
+---
+
+<footer
+  data-site-footer
+  class="border-t border-white/10 bg-obsidian px-5 py-16 text-ink-dark-muted md:px-8"
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row"
+  >
+    <div
+      class="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left"
+    >
+      <Image
+        src={portrait}
+        alt="Portrait of Darío Pérez"
+        width={64}
+        height={64}
+        format="webp"
+        quality={88}
+        class="h-16 w-16 rounded-full border border-white/15 object-cover"
+      />
+      <div>
+        <p class="font-display text-base font-bold text-white">
+          {siteConfig.name}
+          <span aria-hidden="true">😼</span>
+          {currentYear}
+        </p>
+        <p class="mt-1 text-sm text-ink-dark-muted">
+          {siteConfig.location}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-bright hover:decoration-brand-bright"
+      >
+        {siteConfig.email}
+      </a>
+      <button
+        type="button"
+        data-copy-email={siteConfig.email}
+        class="hud-label cursor-pointer rounded-full border border-white/15 px-3 py-1 text-[11px] text-ink-dark-muted transition-colors hover:border-white/40 hover:text-white"
+      >
+        Copy email
+      </button>
+      <span class="text-white/20" aria-hidden="true">/</span>
+      <a
+        href="/resume"
+        class="font-medium text-ink-dark-muted transition-colors hover:text-white"
+      >
+        Resume
+      </a>
+      <a
+        href={siteConfig.socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-ink-dark-muted transition-colors hover:text-white"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={siteConfig.socials.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-ink-dark-muted transition-colors hover:text-white"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</footer>

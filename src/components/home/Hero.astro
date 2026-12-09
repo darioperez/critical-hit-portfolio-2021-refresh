@@ -1,0 +1,106 @@
+---
+import WebGLStage from '@/components/webgl/WebGLStage.astro'
+import { getAvailabilityLabel, siteConfig } from '@/data/site'
+
+const availabilityLabel = getAvailabilityLabel()
+---
+
+<section
+  class="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-obsidian px-5 py-20 text-white md:px-8"
+>
+  <WebGLStage id="hero-stage">
+    <div class="obsidian-grid absolute inset-0 opacity-80"></div>
+    <div
+      class="absolute -top-32 right-0 h-[28rem] w-[28rem] rounded-full bg-brand/20 blur-[120px]"
+    >
+    </div>
+    <div
+      class="absolute -bottom-32 left-0 h-[22rem] w-[22rem] rounded-full bg-brand/10 blur-[120px]"
+    >
+    </div>
+  </WebGLStage>
+
+  <div class="relative z-10 mx-auto w-full max-w-6xl">
+    <div
+      class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 backdrop-blur-xs"
+    >
+      {
+        siteConfig.availability.open && (
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+        )
+      }
+      <span class="hud-label text-ink-dark-muted">{availabilityLabel}</span>
+    </div>
+
+    <h1
+      class="max-w-5xl font-display text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
+    >
+      Hello <span aria-hidden="true">✌</span> I'm Darío — Senior{' '}
+      <span class="text-brand-bright">Design Engineer</span> &amp;{' '}
+      <span class="text-brand-bright">Full-Stack Builder</span>.
+    </h1>
+
+    <p
+      class="mt-8 max-w-2xl text-lg leading-relaxed text-ink-dark-muted sm:text-xl"
+    >
+      10+ years architecting scalable design systems, data-intensive UIs,
+      interactive WebGL experiences, and full-stack cloud products for US &amp;
+      global product teams.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a
+        href="#experience"
+        class="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-display text-base font-bold text-white transition-colors hover:bg-brand-hover"
+      >
+        Explore Work
+        <span aria-hidden="true">↓</span>
+      </a>
+      <a
+        href="/resume"
+        class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-display text-base font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian"
+      >
+        View Resume (3 Tracks)
+      </a>
+      <button
+        type="button"
+        data-copy-email={siteConfig.email}
+        class="hud-label cursor-pointer rounded-full border border-white/15 px-5 py-3.5 text-ink-dark-muted transition-colors hover:border-white/40 hover:text-white"
+      >
+        Copy {siteConfig.email}
+      </button>
+    </div>
+
+    <div
+      class="mt-14 flex flex-wrap items-center gap-6 border-t border-white/10 pt-8 text-sm text-ink-dark-muted"
+    >
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="transition-colors hover:text-white"
+      >
+        {siteConfig.email}
+      </a>
+      <span class="text-white/20" aria-hidden="true">/</span>
+      <a
+        href={siteConfig.socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-white"
+      >
+        LinkedIn ↗
+      </a>
+      <span class="text-white/20" aria-hidden="true">/</span>
+      <a
+        href={siteConfig.socials.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-white"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</section>

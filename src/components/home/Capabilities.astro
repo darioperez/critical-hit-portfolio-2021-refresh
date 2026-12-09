@@ -1,0 +1,102 @@
+---
+import webIcon from '@/assets/icons/services/web.svg'
+import conceptIcon from '@/assets/icons/services/concept-prototyping.svg'
+import mobileIcon from '@/assets/icons/services/mobile.svg'
+import strategyIcon from '@/assets/icons/services/strategy-branding.svg'
+import marketingIcon from '@/assets/icons/services/marketing.svg'
+import consultingIcon from '@/assets/icons/services/product-consulting.svg'
+
+const capabilities = [
+  {
+    icon: webIcon,
+    title: 'UI Architecture & Design Systems',
+    description:
+      'Tokenized multi-brand component libraries in Storybook, Figma, TypeScript, Vue, React, and SvelteKit.',
+  },
+  {
+    icon: conceptIcon,
+    title: 'Interactive Web, Motion & WebGL',
+    description:
+      'GSAP, Framer Motion, Three.js, and WebGL experiences engineered for smoothness and accessibility.',
+  },
+  {
+    icon: mobileIcon,
+    title: 'Full-Stack & Cloud Delivery',
+    description:
+      'End-to-end TypeScript, Node.js, Python, C#, GraphQL, PostgreSQL, and Dockerized CI/CD pipelines.',
+  },
+  {
+    icon: strategyIcon,
+    title: 'UX Research & Prototyping',
+    description:
+      'User interviews, heuristic audits, usability testing, journey mapping, and interactive validation.',
+  },
+  {
+    icon: marketingIcon,
+    title: 'Performance & Accessibility',
+    description:
+      'Core Web Vitals optimization, WCAG compliance, and automated Vitest / Playwright / Cypress coverage.',
+  },
+  {
+    icon: consultingIcon,
+    title: 'Technical Leadership & Mentoring',
+    description:
+      'Async cross-timezone collaboration, architecture alignment, and leveling up engineering & design teams.',
+  },
+]
+---
+
+<section
+  id="capabilities"
+  class="bg-white px-5 py-24 text-ink md:px-8 md:py-32"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-16 max-w-2xl">
+      <p class="hud-label mb-3 text-brand">Skills // Capabilities</p>
+      <h2 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        Get a buff in your product goals.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        capabilities.map((cap) => (
+          <article class="flex flex-col rounded-2xl border border-black/10 bg-stone-surface/40 p-6 transition-colors hover:border-black/20">
+            <div class="flex items-center gap-4">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-brand p-3">
+                <img
+                  src={cap.icon.src}
+                  alt=""
+                  width="36"
+                  height="36"
+                  class="h-9 w-9 object-contain"
+                />
+              </div>
+              <h3 class="font-display text-xl font-bold text-ink">
+                {cap.title}
+              </h3>
+            </div>
+            <p class="mt-4 text-base leading-relaxed text-ink-muted">
+              {cap.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-14 max-w-2xl space-y-4 text-lg leading-relaxed text-ink-muted"
+    >
+      <p>
+        With attention to detail and high engineering standards, I build web
+        experiences and design systems that stay fast and maintainable long
+        after launch.
+      </p>
+      <p>
+        Armed with strong computer science foundations and modern tooling, I
+        explore, prototype, architect, test, and deliver reliable products from
+        zero to scale.
+      </p>
+    </div>
+  </div>
+</section>

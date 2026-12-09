@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import ResumeTabs from '@/components/resume/ResumeTabs.astro'
+import { siteConfig } from '@/data/site'
+---
+
+<BaseLayout
+  title={`Resume — ${siteConfig.name}`}
+  description="Interactive 3-track resume for Darío Pérez: Senior Frontend Engineer, Senior Full-Stack Engineer, and Senior Product / UI/UX Design Engineer."
+>
+  <section class="no-print bg-obsidian px-5 py-14 text-white md:px-8">
+    <div class="mx-auto max-w-4xl">
+      <a
+        href="/"
+        class="hud-label inline-flex items-center gap-2 text-ink-dark-muted transition-colors hover:text-white"
+      >
+        ← Back to Portfolio
+      </a>
+      <h1 class="mt-4 font-display text-3xl font-bold sm:text-5xl">
+        Curriculum Vitae
+      </h1>
+      <p class="mt-2 max-w-2xl text-base text-ink-dark-muted sm:text-lg">
+        Tailored views highlighting Frontend Architecture, Full-Stack Systems,
+        and Design Engineering across 10+ years of remote delivery.
+      </p>
+    </div>
+  </section>
+
+  <ResumeTabs />
+</BaseLayout>

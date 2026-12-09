@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+  index: number
+}
+
+const { project, index } = Astro.props
+const isEven = index % 2 === 1
+---
+
+<article class={`w-full md:w-10/12 ${isEven ? 'md:ml-auto' : 'md:mr-auto'}`}>
+  <a
+    href={`/projects/${project.id}`}
+    class="group block rounded-2xl focus-visible:outline-none"
+  >
+    <div
+      class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-shadow duration-300 group-hover:shadow-xl"
+    >
+      <Image
+        src={project.data.thumbnail}
+        alt={`${project.data.title} case study preview`}
+        widths={[640, 1024, 1360]}
+        sizes="(max-width: 768px) 100vw, 850px"
+        format="webp"
+        quality={86}
+        loading="lazy"
+        decoding="async"
+        transition:name={`project-hero-${project.id}`}
+        class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <span class="hud-label text-brand">{project.data.year}</span>
+      <span class="text-black/25" aria-hidden="true">/</span>
+      <span class="hud-label text-ink-muted">{project.data.role}</span>
+    </div>
+
+    <h3
+      class="mt-2 font-display text-2xl font-bold text-ink transition-colors group-hover:text-brand sm:text-3xl"
+    >
+      {project.data.title}
+    </h3>
+
+    <p class="mt-2 max-w-2xl text-lg leading-relaxed text-ink-muted">
+      {project.data.short}
+    </p>
+
+    <div class="mt-4 flex flex-wrap gap-2">
+      {
+        project.data.tags.map((tag) => (
+          <span class="rounded-full bg-white px-3 py-1 font-mono text-xs text-ink-muted">
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+  </a>
+</article>

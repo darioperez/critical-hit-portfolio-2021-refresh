@@ -1,0 +1,92 @@
+<dialog
+  id="ch-image-lightbox"
+  aria-label="Full-size mockup viewer"
+  class="ch-lightbox m-auto max-h-[92vh] w-[min(94vw,1280px)] overflow-hidden rounded-2xl border border-white/15 bg-obsidian p-0 text-white shadow-2xl"
+>
+  <div
+    class="flex items-center justify-between border-b border-white/10 px-5 py-3"
+  >
+    <p data-lightbox-caption class="truncate pr-4 text-sm text-ink-dark-muted">
+    </p>
+    <button
+      type="button"
+      data-lightbox-close
+      aria-label="Close image preview"
+      class="hud-label shrink-0 cursor-pointer rounded-full border border-white/20 px-3 py-1 text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian"
+    >
+      Close (Esc)
+    </button>
+  </div>
+
+  <div
+    class="flex max-h-[calc(92vh-3.5rem)] items-center justify-center overflow-auto bg-black/70 p-4"
+  >
+    <img
+      data-lightbox-img
+      src=""
+      alt=""
+      class="max-h-[82vh] w-auto rounded-lg object-contain"
+    />
+  </div>
+</dialog>
+
+<script>
+  const setupLightbox = () => {
+    const dialog = document.getElementById(
+      'ch-image-lightbox',
+    ) as HTMLDialogElement | null
+    if (!dialog) return
+
+    const imgEl = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')
+    const captionEl = dialog.querySelector<HTMLElement>(
+      '[data-lightbox-caption]',
+    )
+    const closeBtn = dialog.querySelector<HTMLButtonElement>(
+      '[data-lightbox-close]',
+    )
+
+    if (dialog.dataset.bound !== 'true') {
+      dialog.dataset.bound = 'true'
+
+      closeBtn?.addEventListener('click', () => dialog.close())
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close()
+        }
+      })
+
+      dialog.addEventListener('close', () => {
+        if (imgEl) {
+          imgEl.src = ''
+          imgEl.alt = ''
+        }
+      })
+    }
+
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]')
+      .forEach((trigger) => {
+        if (trigger.dataset.lightboxBound === 'true') return
+        trigger.dataset.lightboxBound = 'true'
+
+        trigger.addEventListener('click', () => {
+          const src = trigger.dataset.lightboxSrc
+          if (!src || !imgEl) return
+
+          imgEl.src = src
+          imgEl.alt = trigger.dataset.lightboxAlt ?? ''
+          if (captionEl) {
+            captionEl.textContent = trigger.dataset.lightboxCaption ?? ''
+          }
+          dialog.showModal()
+        })
+      })
+  }
+
+  setupLightbox()
+  if (document.documentElement.dataset.lightboxGlobalBound !== 'true') {
+    document.documentElement.dataset.lightboxGlobalBound = 'true'
+    document.addEventListener('astro:page-load', setupLightbox)
+  }
+</script>

@@ -1,0 +1,285 @@
+---
+import { resumeMeta, resumeTracks, type ResumeTrackId } from '@/data/resume'
+
+const trackOrder: ResumeTrackId[] = ['frontend', 'fullstack', 'design']
+---
+
+<section class="bg-white px-5 py-16 text-ink md:px-8 md:py-20">
+  <div class="print-container mx-auto max-w-4xl">
+    <!-- Controls (hidden when printing) -->
+    <div
+      class="no-print mb-10 flex flex-col justify-between gap-4 border-b border-black/10 pb-8 sm:flex-row sm:items-center"
+    >
+      <div>
+        <p class="hud-label text-brand">Interactive Resume // 3 Tracks</p>
+        <p class="mt-1 text-sm text-ink-muted">
+          Switch focus or print cleanly to PDF for your team.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-print-resume
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-obsidian px-5 py-2.5 font-display text-sm font-bold text-white transition-colors hover:bg-brand"
+        >
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Track Switcher Tabs (hidden when printing) -->
+    <div
+      role="tablist"
+      aria-label="Resume focus track"
+      class="no-print mb-10 flex flex-wrap gap-2 rounded-2xl bg-stone-surface p-2"
+    >
+      {
+        trackOrder.map((id, idx) => {
+          const track = resumeTracks[id]
+          const isDefault = idx === 0
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-controls={`panel-${id}`}
+              aria-selected={isDefault ? 'true' : 'false'}
+              data-resume-tab={id}
+              class={`flex-1 cursor-pointer rounded-xl px-4 py-2.5 text-center font-display text-sm font-bold transition-all ${
+                isDefault
+                  ? 'bg-obsidian text-white shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {track.tabLabel}
+            </button>
+          )
+        })
+      }
+    </div>
+
+    <!-- Printable Resume Panels -->
+    {
+      trackOrder.map((id, idx) => {
+        const track = resumeTracks[id]
+        const pdfUrl = resumeMeta.pdfUrls[id]
+        const isDefault = idx === 0
+        return (
+          <article
+            id={`panel-${id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${id}`}
+            data-resume-panel={id}
+            hidden={!isDefault}
+            class="space-y-8"
+          >
+            {/* Document Header */}
+            <header class="border-b-2 border-obsidian pb-6">
+              <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <h2 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                    {resumeMeta.name}
+                  </h2>
+                  <p class="mt-1.5 font-display text-lg font-bold text-brand">
+                    {track.headline}
+                  </p>
+                </div>
+
+                {pdfUrl && (
+                  <a
+                    href={pdfUrl}
+                    download
+                    class="no-print hud-label inline-flex shrink-0 items-center rounded-full border border-black/15 px-4 py-2 text-ink transition-colors hover:border-brand hover:text-brand"
+                  >
+                    Download PDF ↓
+                  </a>
+                )}
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-ink-muted">
+                <span>{resumeMeta.location}</span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={`mailto:${resumeMeta.email}`}
+                  class="font-medium text-ink underline decoration-black/25 underline-offset-4 hover:text-brand"
+                >
+                  {resumeMeta.email}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href={resumeMeta.websiteUrl} class="hover:text-brand">
+                  {resumeMeta.website}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={resumeMeta.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-brand"
+                >
+                  {resumeMeta.linkedinLabel}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={resumeMeta.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-brand"
+                >
+                  {resumeMeta.githubLabel}
+                </a>
+              </div>
+            </header>
+
+            {/* Summary */}
+            <section class="print-avoid-break">
+              <h2 class="hud-label mb-2 text-brand">Summary</h2>
+              <p class="text-base leading-relaxed text-ink">{track.summary}</p>
+            </section>
+
+            {/* Skills / Competencies */}
+            <section class="print-avoid-break">
+              <h2 class="hud-label mb-3 text-brand">{track.skillHeading}</h2>
+              <div class="grid gap-3 sm:grid-cols-2">
+                {track.skills.map((group) => (
+                  <div class="rounded-xl border border-black/10 bg-stone-surface/35 p-4">
+                    <h3 class="font-display text-sm font-bold text-ink">
+                      {group.label}
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      {group.items.join(' · ')}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Professional Experience */}
+            <section>
+              <h2 class="hud-label mb-4 text-brand">Professional Experience</h2>
+              <div class="space-y-6">
+                {track.experience.map((role) => (
+                  <div class="print-avoid-break border-l-2 border-black/10 pl-4">
+                    <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                      <h3 class="font-display text-lg font-bold text-ink">
+                        {role.company}{' '}
+                        <span class="font-sans text-base font-medium text-ink-muted">
+                          — {role.title}
+                        </span>
+                      </h3>
+                    </div>
+                    <p class="font-mono text-xs text-ink-muted">{role.meta}</p>
+                    <ul class="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink">
+                      {role.bullets.map((bullet) => (
+                        <li class="flex gap-2.5">
+                          <span
+                            class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Earlier Experience */}
+            <section class="print-avoid-break">
+              <h2 class="hud-label mb-3 text-brand">Earlier Experience</h2>
+              <div class="space-y-2.5">
+                {track.earlier.map((item) => (
+                  <p class="text-sm leading-relaxed text-ink-muted">
+                    <strong class="font-semibold text-ink">
+                      {item.company}
+                    </strong>{' '}
+                    — {item.title}{' '}
+                    <span class="font-mono text-xs">({item.period})</span>:{' '}
+                    {item.summary}
+                  </p>
+                ))}
+              </div>
+            </section>
+
+            {/* Education & Languages */}
+            <section class="print-avoid-break border-t border-black/10 pt-5">
+              <h2 class="hud-label mb-3 text-brand">
+                Education &amp; Languages
+              </h2>
+              <div class="flex flex-col justify-between gap-2 text-sm sm:flex-row">
+                <p class="text-ink">
+                  <strong>{resumeMeta.education.degree}</strong> —{' '}
+                  {resumeMeta.education.institution}
+                </p>
+                <p class="text-ink-muted">{resumeMeta.languages}</p>
+              </div>
+            </section>
+          </article>
+        )
+      })
+    }
+  </div>
+</section>
+
+<script>
+  const VALID_TRACKS = new Set(['frontend', 'fullstack', 'design'])
+
+  const setupResumeTabs = () => {
+    const tabs =
+      document.querySelectorAll<HTMLButtonElement>('[data-resume-tab]')
+    const panels = document.querySelectorAll<HTMLElement>('[data-resume-panel]')
+    if (!tabs.length || !panels.length) return
+
+    const activateTrack = (trackId: string, updateUrl = false) => {
+      const target = VALID_TRACKS.has(trackId) ? trackId : 'frontend'
+
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.resumeTab === target
+        tab.setAttribute('aria-selected', String(isActive))
+        tab.classList.toggle('bg-obsidian', isActive)
+        tab.classList.toggle('text-white', isActive)
+        tab.classList.toggle('shadow-xs', isActive)
+        tab.classList.toggle('text-ink-muted', !isActive)
+        tab.classList.toggle('hover:text-ink', !isActive)
+      })
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.resumePanel !== target
+      })
+
+      if (updateUrl) {
+        const url = new URL(window.location.href)
+        url.searchParams.set('track', target)
+        window.history.replaceState({}, '', url.toString())
+      }
+    }
+
+    const initialTrack =
+      new URLSearchParams(window.location.search).get('track') ?? 'frontend'
+    activateTrack(initialTrack, false)
+
+    tabs.forEach((tab) => {
+      if (tab.dataset.bound === 'true') return
+      tab.dataset.bound = 'true'
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.resumeTab
+        if (id) activateTrack(id, true)
+      })
+    })
+
+    const printBtn = document.querySelector<HTMLButtonElement>(
+      '[data-print-resume]',
+    )
+    if (printBtn && printBtn.dataset.bound !== 'true') {
+      printBtn.dataset.bound = 'true'
+      printBtn.addEventListener('click', () => window.print())
+    }
+  }
+
+  setupResumeTabs()
+  if (document.documentElement.dataset.resumeGlobalBound !== 'true') {
+    document.documentElement.dataset.resumeGlobalBound = 'true'
+    document.addEventListener('astro:page-load', setupResumeTabs)
+  }
+</script>

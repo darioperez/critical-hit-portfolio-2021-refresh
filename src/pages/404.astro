@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { siteConfig } from '@/data/site'
+---
+
+<BaseLayout
+  title={`404 — Quest Not Found · ${siteConfig.name}`}
+  description="The page you requested could not be found."
+  noIndex={true}
+>
+  <section
+    class="relative flex min-h-[calc(100vh-12rem)] items-center justify-center overflow-hidden bg-obsidian px-5 py-24 text-center text-white md:px-8"
+  >
+    <div class="obsidian-grid pointer-events-none absolute inset-0 opacity-60">
+    </div>
+
+    <div class="relative z-10 max-w-xl">
+      <p class="hud-label text-brand-bright">404 // Quest Not Found</p>
+      <h1
+        class="mt-4 font-display text-5xl font-bold tracking-tight sm:text-7xl"
+      >
+        Wrong turn, adventurer.
+      </h1>
+      <p class="mt-5 text-lg text-ink-dark-muted">
+        The route you're looking for doesn't exist or was moved during the
+        portfolio rebuild.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-full bg-brand px-7 py-3 font-display text-base font-bold text-white transition-colors hover:bg-brand-hover"
+        >
+          Return Home
+        </a>
+        <a
+          href="/resume"
+          class="inline-flex items-center rounded-full border border-white/25 px-7 py-3 font-display text-base font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-obsidian"
+        >
+          View Resume
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
