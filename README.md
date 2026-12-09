@@ -1,68 +1,26 @@
-# critical-hit-portfolio-2021-refresh
+# Darío Pérez — Portfolio (`darioperez.me`)
 
-## Build Setup
+Personal portfolio and 3-track interactive resume for **Darío Pérez** (Senior Design Engineer · Frontend Architecture & Full-Stack Product Builder), built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript**.
+
+## Commands
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm install      # Install dependencies
+npm run dev      # Start local dev server
+npm run check    # Run Astro & TypeScript diagnostics
+npm run lint     # Run ESLint & Prettier checks
+npm run lintfix  # Auto-format and fix lint issues
+npm run build    # Build static site to ./dist
+npm run preview  # Preview the production build locally
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+## Content & Configuration
 
-## Special Directories
+- **Site config & hero availability toggle:** Edit `src/data/site.ts` (`availability.open`) to switch between the active role-seeking badge and the evergreen timezone badge.
+- **2020–2026 Experience & Resume tracks:** Edit `src/data/experience.ts` and `src/data/resume.ts`.
+- **Visual case studies:** Add `.mdx` files under `src/content/projects/` matching the Zod schema in `src/content.config.ts`, with images stored in `src/assets/projects/<slug>/` for automatic WebP/AVIF optimization.
+- **Optional static PDFs:** Drop redacted PDF files into `public/cv/` and wire their paths in `src/data/resume.ts`.
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+## Phase 2 WebGL / 3D Hook
 
-### `assets`
-
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
-
-### `components`
-
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
-
-### `layouts`
-
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+The Hero already mounts `<WebGLStage id="hero-stage" />` and provides `registerWebGLScene()` in `src/scripts/webgl-lifecycle.ts`, wired to `astro:page-load`, `astro:before-swap` disposal, and `prefers-reduced-motion` opt-out.
